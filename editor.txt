@@ -1,0 +1,2788 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PhiEdit Mobile · 极简手机版 Phigros 谱面编辑器</title>
+  <style>
+    /* 100% Offline Utility CSS (Zero External CDN Dependencies) */
+    *, *::before, *::after { box-sizing: border-box; border-width: 0; border-style: solid; border-color: #334155; }
+    button, input, select { font-family: inherit; font-size: 100%; line-height: inherit; color: inherit; margin: 0; padding: 0; background: transparent; }
+    button { -webkit-appearance: button; background-image: none; }
+    h1, h2, h3, p { margin: 0; }
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .grid-cols-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .col-span-2 { grid-column: span 2 / span 2; }
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .inset-x-2 { left: 0.5rem; right: 0.5rem; }
+    .top-2 { top: 0.5rem; }
+    .right-2 { right: 0.5rem; }
+    .bottom-3 { bottom: 0.75rem; }
+    .left-1\/2 { left: 50%; }
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .z-20 { z-index: 20; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .w-6 { width: 1.5rem; }
+    .w-7 { width: 1.75rem; }
+    .w-8 { width: 2rem; }
+    .w-9 { width: 2.25rem; }
+    .w-10 { width: 2.5rem; }
+    .w-12 { width: 3rem; }
+    .w-full { width: 100%; }
+    .w-screen { width: 100vw; }
+    .max-w-3xl { max-width: 48rem; }
+    .min-w-0 { min-width: 0; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .h-5 { height: 1.25rem; }
+    .h-7 { height: 1.75rem; }
+    .h-8 { height: 2rem; }
+    .h-9 { height: 2.25rem; }
+    .h-10 { height: 2.5rem; }
+    .h-full { height: 100%; }
+    .h-screen { height: 100vh; height: 100dvh; }
+    .min-h-0 { min-height: 0; }
+    .max-h-\[30vh\] { max-height: 30vh; }
+    .max-h-\[72vh\] { max-height: 72vh; }
+    .max-h-\[74vh\] { max-height: 74vh; }
+    .max-h-\[75vh\] { max-height: 75vh; }
+    .aspect-video { aspect-ratio: 16 / 9; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .p-0 { padding: 0; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-4 { padding: 1rem; }
+    .px-0\.5 { padding-left: 0.125rem; padding-right: 0.125rem; }
+    .px-1 { padding-left: 0.25rem; padding-right: 0.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-full { border-radius: 9999px; }
+    .border { border-width: 1px; }
+    .border-0 { border-width: 0; }
+    .border-b { border-bottom-width: 1px; }
+    .border-white\/10 { border-color: rgba(255,255,255,0.10); }
+    .border-slate-400 { border-color: #94a3b8; }
+    .border-slate-700 { border-color: #334155; }
+    .border-slate-800 { border-color: #1e293b; }
+    .border-slate-800\/80 { border-color: rgba(30,41,59,0.80); }
+    .border-sky-400 { border-color: #38bdf8; }
+    .border-sky-400\/50 { border-color: rgba(56,189,248,0.50); }
+    .border-sky-500\/40 { border-color: rgba(14,165,233,0.40); }
+    .border-amber-400 { border-color: #fbbf24; }
+    .border-amber-400\/50 { border-color: rgba(251,191,36,0.50); }
+    .border-amber-500\/35 { border-color: rgba(245,158,11,0.35); }
+    .border-cyan-400 { border-color: #22d3ee; }
+    .border-emerald-500\/40 { border-color: rgba(16,185,129,0.40); }
+    .border-indigo-500\/40 { border-color: rgba(99,102,241,0.40); }
+    .border-purple-400\/50 { border-color: rgba(192,132,252,0.50); }
+    .border-purple-500\/35 { border-color: rgba(168,85,247,0.35); }
+    .border-rose-400 { border-color: #fb7185; }
+    .border-rose-500\/35 { border-color: rgba(244,63,94,0.35); }
+    .border-rose-800\/60 { border-color: rgba(159,18,57,0.60); }
+    .ring-1 { box-shadow: 0 0 0 1px rgba(56,189,248,0.6); }
+    .bg-transparent { background-color: transparent; }
+    .bg-black { background-color: #000000; }
+    .bg-\[\#050810\] { background-color: #050810; }
+    .bg-\[\#070b14\] { background-color: #070b14; }
+    .bg-slate-700 { background-color: #334155; }
+    .bg-slate-800 { background-color: #1e293b; }
+    .bg-slate-800\/90 { background-color: rgba(30,41,59,0.90); }
+    .bg-slate-900 { background-color: #0f172a; }
+    .bg-slate-900\/60 { background-color: rgba(15,23,42,0.60); }
+    .bg-slate-900\/70 { background-color: rgba(15,23,42,0.70); }
+    .bg-slate-900\/80 { background-color: rgba(15,23,42,0.80); }
+    .bg-slate-900\/90 { background-color: rgba(15,23,42,0.90); }
+    .bg-slate-950\/70 { background-color: rgba(2,6,23,0.70); }
+    .bg-sky-500 { background-color: #0ea5e9; }
+    .bg-sky-500\/20 { background-color: rgba(14,165,233,0.20); }
+    .bg-sky-500\/25 { background-color: rgba(14,165,233,0.25); }
+    .bg-amber-500 { background-color: #f59e0b; }
+    .bg-amber-500\/25 { background-color: rgba(245,158,11,0.25); }
+    .bg-cyan-500\/20 { background-color: rgba(6,182,212,0.20); }
+    .bg-cyan-500\/25 { background-color: rgba(6,182,212,0.25); }
+    .bg-emerald-500\/20 { background-color: rgba(16,185,129,0.20); }
+    .bg-emerald-600\/30 { background-color: rgba(5,150,105,0.30); }
+    .bg-indigo-500 { background-color: #6366f1; }
+    .bg-indigo-500\/20 { background-color: rgba(99,102,241,0.20); }
+    .bg-purple-500\/20 { background-color: rgba(168,85,247,0.20); }
+    .bg-rose-500\/25 { background-color: rgba(244,63,94,0.25); }
+    .bg-rose-600\/80 { background-color: rgba(225,29,72,0.80); }
+    .bg-rose-950\/60 { background-color: rgba(76,5,25,0.60); }
+    .bg-rose-950\/70 { background-color: rgba(76,5,25,0.70); }
+    .bg-rose-950\/80 { background-color: rgba(76,5,25,0.80); }
+    .text-white { color: #ffffff; }
+    .text-slate-100 { color: #f1f5f9; }
+    .text-slate-200 { color: #e2e8f0; }
+    .text-slate-300 { color: #cbd5e1; }
+    .text-slate-400 { color: #94a3b8; }
+    .text-slate-500 { color: #64748b; }
+    .text-slate-950 { color: #020617; }
+    .text-sky-200 { color: #bae6fd; }
+    .text-sky-300 { color: #7dd3fc; }
+    .text-amber-200 { color: #fde68a; }
+    .text-amber-300 { color: #fcd34d; }
+    .text-cyan-200 { color: #a5f3fc; }
+    .text-cyan-300 { color: #67e8f9; }
+    .text-emerald-200 { color: #a7f3d0; }
+    .text-emerald-300 { color: #6ee7b7; }
+    .text-indigo-200 { color: #c7d2fe; }
+    .text-indigo-300 { color: #a5b4fc; }
+    .text-purple-200 { color: #e9d5ff; }
+    .text-purple-300 { color: #d8b4fe; }
+    .text-rose-200 { color: #fecdd3; }
+    .text-rose-300 { color: #fda4af; }
+    .text-\[10px\] { font-size: 10px; line-height: 14px; }
+    .text-\[11px\] { font-size: 11px; line-height: 15px; }
+    .text-xs { font-size: 0.75rem; line-height: 1rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+    .font-mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .font-extrabold { font-weight: 800; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .cursor-pointer { cursor: pointer; }
+    .cursor-crosshair { cursor: crosshair; }
+    .pointer-events-none { pointer-events: none; }
+    .touch-none { touch-action: none; }
+    .accent-sky-400 { accent-color: #38bdf8; }
+    .backdrop-blur { backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+    .shadow-md { box-shadow: 0 4px 6px -1px rgba(0,0,0,0.35), 0 2px 4px -2px rgba(0,0,0,0.25); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0,0,0,0.4), 0 4px 6px -4px rgba(0,0,0,0.3); }
+    .shadow-xl { box-shadow: 0 20px 25px -5px rgba(0,0,0,0.45), 0 8px 10px -6px rgba(0,0,0,0.35); }
+    .shadow-2xl { box-shadow: 0 25px 50px -12px rgba(0,0,0,0.6); }
+    .shadow-sky-500\/25 { box-shadow: 0 4px 12px rgba(14,165,233,0.28); }
+    .transition { transition: all 0.15s ease; }
+    .transition-all { transition: all 0.25s ease; }
+    .duration-300 { transition-duration: 300ms; }
+    .hover\:bg-slate-700:hover { background-color: #334155; }
+    .hover\:bg-sky-400:hover { background-color: #38bdf8; }
+    .hover\:bg-indigo-400:hover { background-color: #818cf8; }
+    .hover\:bg-indigo-500\/30:hover { background-color: rgba(99,102,241,0.30); }
+    .hover\:bg-emerald-500\/30:hover { background-color: rgba(16,185,129,0.30); }
+    .hover\:bg-emerald-600\/45:hover { background-color: rgba(5,150,105,0.45); }
+    .hover\:bg-rose-500:hover { background-color: #f43f5e; }
+    .hover\:bg-rose-900:hover { background-color: #881337; }
+    .hover\:bg-rose-900\/70:hover { background-color: rgba(136,19,55,0.70); }
+    .hover\:border-slate-500:hover { border-color: #64748b; }
+    .hover\:text-white:hover { color: #ffffff; }
+    @media (min-width: 640px) {
+      .sm\:w-9 { width: 2.25rem; }
+      .sm\:h-9 { height: 2.25rem; }
+      .sm\:w-88 { width: 22rem; }
+      .sm\:p-3 { padding: 0.75rem; }
+      .sm\:px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+      .sm\:px-4 { padding-left: 1rem; padding-right: 1rem; }
+      .sm\:gap-1\.5 { gap: 0.375rem; }
+      .sm\:text-xs { font-size: 0.75rem; line-height: 1rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.25rem; }
+      .sm\:inset-x-auto { left: auto; right: auto; }
+      .sm\:right-3 { right: 0.75rem; }
+      .sm\:top-24 { top: 6rem; }
+      .sm\:bottom-auto { bottom: auto; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:w-\[54\%\] { width: 54%; }
+      .lg\:shrink { flex-shrink: 1; }
+      .lg\:border-b-0 { border-bottom-width: 0; }
+      .lg\:border-r { border-right-width: 1px; }
+      .lg\:max-h-\[72vh\] { max-height: 72vh; }
+    }
+    @media (min-width: 1280px) {
+      .xl\:w-\[58\%\] { width: 58%; }
+    }
+  </style>
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background: #070b14;
+      color: #e2e8f0;
+      user-select: none;
+    }
+    .glass {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(12px);
+      border-color: rgba(148, 163, 184, 0.14);
+    }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    input[type="number"], input[type="text"], select {
+      background: #0f172a;
+      border: 1px solid #334155;
+      color: #f1f5f9;
+      border-radius: 0.625rem;
+      padding: 0.4rem 0.6rem;
+      font-size: 0.8rem;
+      outline: none;
+    }
+    input[type="number"]:focus, input[type="text"]:focus, select:focus {
+      border-color: #38bdf8;
+    }
+    .btn-import-hero {
+      background: linear-gradient(90deg, #10b981 0%, #0ea5e9 100%);
+      color: #020617;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.35);
+    }
+    .btn-import-hero:hover {
+      filter: brightness(1.08);
+    }
+    .stage-collapsed {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen w-screen overflow-hidden bg-[#070b14] text-slate-100">
+
+  <!-- Minimal Top Bar (Single Clean Row, No Wrap on Mobile) -->
+  <header class="glass z-20 flex items-center justify-between gap-1.5 px-2.5 sm:px-3 py-1.5 border-b shrink-0">
+    <div class="flex items-center gap-1.5 min-w-0">
+      <button id="btn-rewind" class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs sm:text-sm font-bold flex items-center justify-center shrink-0 cursor-pointer" title="回到开头">⏮</button>
+      <button id="btn-play" class="h-8 sm:h-9 px-3 sm:px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 text-xs sm:text-sm font-extrabold flex items-center gap-1 shrink-0 whitespace-nowrap cursor-pointer shadow-md shadow-sky-500/25 transition" title="播放/暂停 (空格)">▶ 播放</button>
+      <span id="hdr-beat" class="text-[11px] sm:text-xs font-mono font-bold text-sky-300 tabular-nums px-1 whitespace-nowrap">0.00 拍</span>
+    </div>
+
+    <div class="flex items-center gap-1 sm:gap-1.5 shrink-0">
+      <button id="btn-playtest" class="h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/35 text-xs font-bold whitespace-nowrap cursor-pointer transition">试玩</button>
+      <button id="btn-open-events" class="h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-purple-300 border border-purple-500/35 text-xs font-bold whitespace-nowrap cursor-pointer transition">演出</button>
+      <button id="btn-open-settings" class="h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-bold whitespace-nowrap cursor-pointer transition">曲目/导出</button>
+    </div>
+  </header>
+
+  <!-- Top Note Tool Strip (4 Note Keys + Eraser Fixed on Top) -->
+  <nav class="glass z-20 border-b px-2 py-1.5 shrink-0">
+    <div class="max-w-3xl mx-auto grid grid-cols-5 gap-1.5">
+      <button data-tool="tap" class="tool-btn h-9 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer bg-sky-500/25 border-sky-400 text-sky-200">Tap</button>
+      <button data-tool="drag" class="tool-btn h-9 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer bg-slate-900 border-slate-800 text-amber-300">Drag</button>
+      <button data-tool="flick" class="tool-btn h-9 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer bg-slate-900 border-slate-800 text-rose-300">Flick</button>
+      <button data-tool="hold" class="tool-btn h-9 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer bg-slate-900 border-slate-800 text-cyan-300">Hold</button>
+      <button data-tool="erase" class="tool-btn h-9 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer bg-slate-900 border-slate-800 text-slate-300">橡皮</button>
+    </div>
+  </nav>
+
+  <!-- Main Responsive Stage + Grid (Vertical on Mobile, Side-by-Side on Desktop) -->
+  <div class="flex-1 flex flex-col lg:flex-row min-h-0 overflow-hidden relative">
+
+    <!-- LIVE 16:9 PHIGROS STAGE -->
+    <section id="stage-section" class="w-full lg:w-[54%] xl:w-[58%] flex flex-col items-center justify-center p-2 sm:p-3 bg-[#050810] border-b lg:border-b-0 lg:border-r border-slate-800/80 shrink-0 lg:shrink">
+      <!-- Prominent Large Import Music Button -->
+      <div class="w-full max-w-3xl mb-1.5 flex items-center gap-1.5">
+        <button id="btn-import-music-main" class="btn-import-hero flex-1 h-10 px-3 rounded-xl text-sm font-extrabold flex items-center justify-center gap-1.5 cursor-pointer transition truncate" title="点击导入本地 MP3 / WAV / OGG 曲目">
+          <span>🎵</span>
+          <span id="import-music-main-label" class="truncate">导入曲目（点击选择本地音乐）</span>
+        </button>
+      </div>
+      <div id="stage-frame" class="relative w-full max-w-3xl aspect-video max-h-[30vh] lg:max-h-[72vh] rounded-xl overflow-hidden border border-slate-800 bg-black shadow-xl">
+        <canvas id="stage-canvas" class="block w-full h-full touch-none"></canvas>
+        <div id="playtest-banner" class="hidden pointer-events-none absolute top-2 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-amber-500/25 border border-amber-400/50 text-amber-200 text-[11px] font-bold backdrop-blur whitespace-nowrap">
+          试玩中 · 点击屏幕或按 D F J K 打击
+        </div>
+      </div>
+
+      <!-- Compact Scrubber -->
+      <div class="w-full max-w-3xl mt-1.5 flex items-center gap-2 px-0.5">
+        <span id="scrub-cur" class="text-[11px] font-mono text-slate-400 tabular-nums w-10">00:00</span>
+        <input id="time-scrubber" type="range" min="0" max="24" step="0.01" value="0" class="flex-1 accent-sky-400 cursor-pointer h-2 bg-slate-800 rounded-lg" />
+        <span id="scrub-max" class="text-[11px] font-mono text-slate-400 tabular-nums w-10 text-right">00:24</span>
+      </div>
+
+      <!-- Compact Stage JudgeLine Rotation & Control Bar -->
+      <div id="stage-rot-bar" class="w-full max-w-3xl mt-1.5 flex items-center gap-1 overflow-x-auto no-scrollbar px-0.5">
+        <button id="btn-rot-dir" class="h-7 px-2.5 rounded-lg bg-sky-500/20 border border-sky-400/50 text-sky-200 text-[11px] font-bold shrink-0 cursor-pointer whitespace-nowrap transition" title="切换顺/逆时针旋转">↻ 顺时针</button>
+        <button data-rot="45" class="rot-angle-btn h-7 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-bold shrink-0 cursor-pointer">45°</button>
+        <button data-rot="60" class="rot-angle-btn h-7 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-bold shrink-0 cursor-pointer">60°</button>
+        <button data-rot="90" class="rot-angle-btn h-7 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-bold shrink-0 cursor-pointer">90°</button>
+        <button data-rot="180" class="rot-angle-btn h-7 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-bold shrink-0 cursor-pointer">180°</button>
+        <button data-rot="270" class="rot-angle-btn h-7 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-bold shrink-0 cursor-pointer">270°</button>
+        <button data-rot="360" class="rot-angle-btn h-7 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-[11px] font-bold shrink-0 cursor-pointer">360°</button>
+        <div class="flex items-center gap-1 shrink-0">
+          <input id="custom-rot-deg" type="number" step="5" value="30" style="width:50px;padding:0 4px;" class="h-7 text-center text-[11px] font-mono rounded-lg" title="输入自定义旋转角度" />
+          <button id="btn-custom-rot" class="h-7 px-2 rounded-lg bg-sky-500/20 hover:bg-sky-500/25 text-sky-200 border border-sky-400/50 text-[11px] font-bold shrink-0 cursor-pointer whitespace-nowrap" title="按自定义角度旋转">转°</button>
+        </div>
+        <button id="btn-auto-rot" class="h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/35 text-[11px] font-bold shrink-0 cursor-pointer whitespace-nowrap transition">自动旋转</button>
+        <button id="btn-fade-toggle" class="h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 border border-indigo-500/40 text-[11px] font-bold shrink-0 cursor-pointer whitespace-nowrap transition" title="在当前拍一键淡出隐藏或淡入显示">淡出隐藏</button>
+        <button id="btn-note-line-toggle" class="h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-400 text-[11px] font-bold shrink-0 cursor-pointer whitespace-nowrap transition" title="隐藏判定线并用当前选中的按键样式代替判定线表演">音符替线</button>
+        <button id="btn-open-bg" class="h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 text-[11px] font-bold shrink-0 cursor-pointer whitespace-nowrap transition" title="切换或自定义谱面背景板">背景板</button>
+        <button id="btn-reset-line" class="h-7 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white border border-slate-700 text-[11px] font-bold shrink-0 cursor-pointer whitespace-nowrap">归位</button>
+      </div>
+    </section>
+
+    <!-- TOUCH-FRIENDLY BEAT GRID EDITOR -->
+    <section class="flex-1 flex flex-col min-h-0 min-w-0 bg-[#070b14]">
+      <!-- Compact Line & Editor Tool Strips (Zero Clipping on Mobile & Desktop) -->
+      <div class="flex flex-col gap-1.5 px-2.5 py-1.5 border-b border-slate-800/80 bg-slate-900/60 shrink-0">
+        <!-- Row 1: JudgeLine Pills + Expand -->
+        <div class="flex items-center justify-between gap-2 min-w-0">
+          <div id="line-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar min-w-0"></div>
+          <button id="btn-editor-expand" class="h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-[11px] font-bold border border-amber-500/35 shrink-0 cursor-pointer whitespace-nowrap" title="全屏放大/还原编辑区">放大</button>
+        </div>
+        <!-- Row 2: Zoom, Multi-Key, Fake Note, Snap & Direction -->
+        <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+          <button id="btn-zoom-out" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-extrabold border border-slate-700 flex items-center justify-center shrink-0 cursor-pointer" title="缩小编辑区节拍间距">−</button>
+          <button id="btn-zoom-reset" class="h-7 px-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-sky-300 text-[11px] font-mono font-bold border border-slate-700 shrink-0 cursor-pointer whitespace-nowrap" title="重置缩放">100%</button>
+          <button id="btn-zoom-in" class="w-7 h-7 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-extrabold border border-slate-700 flex items-center justify-center shrink-0 cursor-pointer" title="放大编辑区节拍间距">+</button>
+          <button id="btn-multi-cycle" class="h-7 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold border border-slate-700 shrink-0 cursor-pointer whitespace-nowrap" title="快捷多键：点一次放多个键">多键×1</button>
+          <button id="btn-fake-toggle" class="h-7 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-purple-300 text-xs font-bold border border-slate-700 shrink-0 cursor-pointer whitespace-nowrap" title="切换假键模式（表演用，不计分无打击音）">真键</button>
+          <button id="btn-snap-cycle" class="h-7 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 text-xs font-bold border border-slate-700 shrink-0 cursor-pointer whitespace-nowrap" title="切换节拍细分">1/4拍</button>
+          <button id="btn-above-toggle" class="h-7 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-emerald-300 text-xs font-bold border border-slate-700 shrink-0 cursor-pointer whitespace-nowrap" title="切换正/反向落键">正向</button>
+        </div>
+      </div>
+
+      <!-- Timeline Canvas -->
+      <div id="timeline-wrap" class="relative flex-1 min-h-0 overflow-hidden">
+        <canvas id="timeline-canvas" class="block w-full h-full touch-none cursor-crosshair"></canvas>
+
+        <!-- Selected Note Floating Action Pill (Only appears when a note is tapped!) -->
+        <div id="note-quick-bar" class="hidden absolute top-2 left-1/2 -translate-x-1/2 z-20 glass rounded-full px-3 py-1.5 border border-sky-400/50 shadow-xl flex items-center gap-2 text-xs">
+          <span id="nq-label" class="font-bold text-sky-300 whitespace-nowrap">Tap · 2.00拍</span>
+          <button id="nq-flip" class="px-2 py-0.5 rounded-full bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold cursor-pointer">反向</button>
+          <button id="nq-fake" class="px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-200 font-semibold cursor-pointer">假键</button>
+          <button id="nq-hold-plus" class="hidden px-2 py-0.5 rounded-full bg-cyan-500/20 text-cyan-300 font-bold cursor-pointer">+0.5拍</button>
+          <button id="nq-del" class="px-2.5 py-0.5 rounded-full bg-rose-600/80 hover:bg-rose-500 text-white font-bold cursor-pointer">删除</button>
+          <button id="nq-close" class="text-slate-400 hover:text-white px-1 font-bold cursor-pointer">✕</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Toast Notifications (Top-Right) -->
+    <div id="toast-container" class="pointer-events-none absolute top-2 right-2 flex flex-col items-end gap-1.5 z-30"></div>
+  </div>
+
+  <!-- Slide-Over Drawer: JudgeLine Choreography Events -->
+  <div id="drawer-events" class="hidden fixed inset-x-2 bottom-3 sm:inset-x-auto sm:right-3 sm:top-24 sm:bottom-auto sm:w-88 z-40 glass rounded-2xl p-4 border border-slate-700 shadow-2xl max-h-[72vh] overflow-y-auto space-y-3">
+    <div class="flex items-center justify-between gap-2">
+      <h2 class="text-sm font-extrabold text-white truncate">判定线演出 · <span id="ev-line-name" class="text-sky-300">#0 主线</span></h2>
+      <div class="flex items-center gap-1.5 shrink-0">
+        <button id="btn-del-line-drawer" class="h-8 px-2.5 rounded-lg bg-rose-950/70 hover:bg-rose-900 text-rose-300 border border-rose-500/35 text-xs font-bold cursor-pointer">删除此线</button>
+        <button id="btn-close-events" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold cursor-pointer">✕</button>
+      </div>
+    </div>
+
+    <!-- 1-Tap Presets -->
+    <div class="grid grid-cols-2 gap-2">
+      <button data-preset="fadeOut" class="preset-btn py-2 rounded-xl bg-indigo-500/20 hover:bg-indigo-500/30 text-indigo-200 text-xs font-bold border border-indigo-500/40 cursor-pointer">◌ 淡出隐藏</button>
+      <button data-preset="fadeIn" class="preset-btn py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 text-xs font-bold border border-emerald-500/40 cursor-pointer">● 淡入显示</button>
+      <button data-preset="spin360" class="preset-btn py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold border border-slate-700 cursor-pointer">↻ 旋转 360°</button>
+      <button data-preset="tilt" class="preset-btn py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold border border-slate-700 cursor-pointer">⇄ 倾斜摇摆</button>
+      <button data-preset="lift" class="preset-btn py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold border border-slate-700 cursor-pointer">⇅ 升降跃动</button>
+      <button data-preset="fade" class="preset-btn py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-100 text-xs font-bold border border-slate-700 cursor-pointer">◐ 隐线闪现</button>
+    </div>
+
+    <!-- Quick Custom Event -->
+    <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2 text-xs">
+      <div class="grid grid-cols-2 gap-2">
+        <select id="ev-type" class="cursor-pointer">
+          <option value="rotate">旋转 (°)</option>
+          <option value="moveX">平移 X (0~1)</option>
+          <option value="moveY">平移 Y (0~1)</option>
+          <option value="alpha">透明 (0~1)</option>
+        </select>
+        <select id="ev-ease" class="cursor-pointer">
+          <option value="easeOutCubic">缓出</option>
+          <option value="linear">线性</option>
+          <option value="easeInOutSine">正弦</option>
+          <option value="easeOutBack">回弹</option>
+        </select>
+        <input id="ev-start-beat" type="number" min="0" step="0.5" value="0" placeholder="起始拍" />
+        <input id="ev-end-beat" type="number" min="0" step="0.5" value="4" placeholder="结束拍" />
+        <input id="ev-start-val" type="number" step="0.05" value="0" placeholder="起始值" />
+        <input id="ev-end-val" type="number" step="0.05" value="20" placeholder="结束值" />
+      </div>
+      <button id="btn-add-event" class="w-full py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold cursor-pointer">添加自定义事件</button>
+    </div>
+
+    <div id="event-list" class="space-y-1.5"></div>
+  </div>
+
+  <!-- Slide-Over Drawer: Background Board Styles -->
+  <div id="drawer-bg" class="hidden fixed inset-x-2 bottom-3 sm:inset-x-auto sm:right-3 sm:top-24 sm:bottom-auto sm:w-88 z-40 glass rounded-2xl p-4 border border-slate-700 shadow-2xl max-h-[74vh] overflow-y-auto space-y-3 text-xs">
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-extrabold text-white">谱面背景板样式</h2>
+      <button id="btn-close-bg" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold cursor-pointer">✕</button>
+    </div>
+
+    <!-- Preset & User Custom Background Cards -->
+    <div id="bg-style-grid" class="grid grid-cols-2 gap-2"></div>
+
+    <!-- Dim & Blur Sliders -->
+    <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-slate-400 shrink-0">背景压暗</span>
+        <input id="bg-dim-slider" type="range" min="0" max="85" step="5" value="20" class="flex-1 accent-sky-400 cursor-pointer h-1.5" />
+        <span id="bg-dim-val" class="font-mono text-sky-300 w-9 text-right">20%</span>
+      </div>
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-slate-400 shrink-0">背景模糊</span>
+        <input id="bg-blur-slider" type="range" min="0" max="12" step="1" value="0" class="flex-1 accent-sky-400 cursor-pointer h-1.5" />
+        <span id="bg-blur-val" class="font-mono text-sky-300 w-9 text-right">0px</span>
+      </div>
+    </div>
+
+    <!-- Custom Background Creator -->
+    <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+      <div class="font-bold text-slate-200">自行添加背景板样式</div>
+      <input id="bg-file-input" type="file" accept="image/*" class="hidden" />
+      <div class="flex gap-1.5">
+        <button id="btn-bg-upload" class="flex-1 py-2 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-500/40 font-bold cursor-pointer">上传曲绘图片</button>
+        <button id="btn-bg-clear-img" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold cursor-pointer">去图</button>
+      </div>
+      <div class="grid grid-cols-2 gap-2">
+        <input id="bg-custom-name" type="text" placeholder="样式名称（如：星空）" />
+        <select id="bg-custom-mode" class="cursor-pointer">
+          <option value="radial">径向渐变</option>
+          <option value="linear">斜向渐变</option>
+          <option value="grid">赛博网格</option>
+        </select>
+      </div>
+      <div class="flex items-center gap-2">
+        <label class="flex items-center gap-1.5 flex-1 bg-slate-950/70 px-2 py-1.5 rounded-lg border border-slate-800">
+          <span class="text-slate-400">主色</span>
+          <input id="bg-c1" type="color" value="#1e1b4b" class="w-6 h-5 p-0 border-0 bg-transparent cursor-pointer" />
+        </label>
+        <label class="flex items-center gap-1.5 flex-1 bg-slate-950/70 px-2 py-1.5 rounded-lg border border-slate-800">
+          <span class="text-slate-400">辅色</span>
+          <input id="bg-c2" type="color" value="#0f172a" class="w-6 h-5 p-0 border-0 bg-transparent cursor-pointer" />
+        </label>
+      </div>
+      <button id="btn-bg-add-style" class="w-full py-2 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold cursor-pointer">+ 保存为我的背景板样式</button>
+    </div>
+  </div>
+
+  <!-- Slide-Over Drawer: Chart Settings, Audio & Export -->
+  <div id="drawer-settings" class="hidden fixed inset-x-2 bottom-3 sm:inset-x-auto sm:right-3 sm:top-24 sm:bottom-auto sm:w-88 z-40 glass rounded-2xl p-4 border border-slate-700 shadow-2xl max-h-[75vh] overflow-y-auto space-y-3 text-xs">
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-extrabold text-white">曲目设置与导出</h2>
+      <button id="btn-close-settings" class="w-8 h-8 rounded-lg bg-slate-800 text-slate-300 font-bold cursor-pointer">✕</button>
+    </div>
+
+    <!-- Quick Toggles Row -->
+    <div class="grid grid-cols-3 gap-1.5">
+      <button id="btn-rate" class="py-2 rounded-xl bg-slate-800 text-slate-200 font-bold border border-slate-700 cursor-pointer">倍速 1.0x</button>
+      <button id="btn-synth" class="py-2 rounded-xl bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/40 cursor-pointer">伴奏开</button>
+      <button id="btn-hitsound" class="py-2 rounded-xl bg-sky-500/20 text-sky-300 font-bold border border-sky-500/40 cursor-pointer">打击音开</button>
+    </div>
+
+    <!-- Metadata -->
+    <div class="grid grid-cols-2 gap-2">
+      <label class="flex flex-col gap-1 col-span-2">
+        <span class="text-[11px] text-slate-400">曲名</span>
+        <input id="meta-title" type="text" value="Glacia" />
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-[11px] text-slate-400">难度</span>
+        <input id="meta-diff" type="text" value="IN Lv.15" />
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-[11px] text-slate-400">BPM</span>
+        <input id="meta-bpm" type="number" min="40" max="320" value="140" />
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-[11px] text-slate-400">流速倍率</span>
+        <input id="meta-speed" type="number" min="0.4" max="3.0" step="0.1" value="1.2" />
+      </label>
+      <label class="flex flex-col gap-1">
+        <span class="text-[11px] text-slate-400">总拍数</span>
+        <input id="meta-beats" type="number" min="16" max="512" step="4" value="48" />
+      </label>
+    </div>
+
+    <!-- Local Audio -->
+    <div class="p-2.5 rounded-xl bg-slate-900/80 border border-slate-800 space-y-2">
+      <input id="audio-file-input" type="file" accept="audio/*" class="hidden" />
+      <div class="flex gap-2">
+        <button id="btn-upload-audio" class="btn-import-hero flex-1 py-3 rounded-xl text-sm font-extrabold cursor-pointer">🎵 导入本地音乐 (MP3/WAV)</button>
+        <button id="btn-clear-audio" class="px-3 py-2 rounded-xl bg-slate-800 text-slate-400 font-bold cursor-pointer">清除</button>
+      </div>
+      <div id="audio-status" class="text-[11px] text-slate-400">当前：内置 140 BPM 演示伴奏</div>
+    </div>
+
+    <!-- Export / Import / Demo / Clear -->
+    <input id="json-file-input" type="file" accept=".json,application/json" class="hidden" />
+    <div class="space-y-2">
+      <button id="btn-export-pez" class="w-full py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-extrabold cursor-pointer shadow-md shadow-sky-500/25">打包导出 Phira 谱面包 (.pez)</button>
+      <button id="btn-export-official" class="w-full py-2 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white font-bold cursor-pointer">导出官方标准 v3 JSON</button>
+      <div class="grid grid-cols-2 gap-2">
+        <button id="btn-export-json" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 font-bold cursor-pointer">导出 JSON 谱面</button>
+        <button id="btn-import-json" class="py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 font-bold cursor-pointer">导入 JSON</button>
+        <button id="btn-load-demo" class="py-2 rounded-xl bg-emerald-600/30 hover:bg-emerald-600/45 text-emerald-200 border border-emerald-500/40 font-bold cursor-pointer">演示谱面</button>
+        <button id="btn-clear-chart" class="py-2 rounded-xl bg-rose-950/60 hover:bg-rose-900/70 text-rose-300 border border-rose-800/60 font-bold cursor-pointer">清空新建</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const EASINGS = {
+        linear: (t) => t,
+        easeOutCubic: (t) => 1 - Math.pow(1 - t, 3),
+        easeInCubic: (t) => t * t * t,
+        easeInOutSine: (t) => -(Math.cos(Math.PI * t) - 1) / 2,
+        easeOutBack: (t) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); }
+      };
+
+      const NOTE_COLORS = { tap: '#38bdf8', drag: '#facc15', flick: '#fb7185', hold: '#22d3ee' };
+
+      // ==================== AUDIO ENGINE ====================
+      const AudioEngine = {
+        ctx: null,
+        hitsoundEnabled: true,
+        synthEnabled: true,
+        scrubMuted: false,
+        audioEl: null,
+        audioUrl: null,
+        audioFile: null,
+        lastSynthStep: -1,
+
+        init() {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (AC) this.ctx = new AC();
+          }
+          if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume().catch(() => {});
+        },
+
+        playHit(type) {
+          if (!this.hitsoundEnabled || this.scrubMuted) return;
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+
+          if (type === 'tap' || type === 'hold') {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(1450, now);
+            osc.frequency.exponentialRampToValueAtTime(190, now + 0.048);
+            g.gain.setValueAtTime(0.22, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+            osc.connect(g); g.connect(this.ctx.destination);
+            osc.start(now); osc.stop(now + 0.06);
+          } else if (type === 'drag') {
+            const osc = this.ctx.createOscillator();
+            const g = this.ctx.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(2100, now);
+            osc.frequency.exponentialRampToValueAtTime(980, now + 0.035);
+            g.gain.setValueAtTime(0.14, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.04);
+            osc.connect(g); g.connect(this.ctx.destination);
+            osc.start(now); osc.stop(now + 0.045);
+          } else if (type === 'flick') {
+            const bufLen = Math.floor(this.ctx.sampleRate * 0.06);
+            const buf = this.ctx.createBuffer(1, bufLen, this.ctx.sampleRate);
+            const data = buf.getChannelData(0);
+            for (let i = 0; i < bufLen; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / bufLen);
+            const src = this.ctx.createBufferSource();
+            src.buffer = buf;
+            const filter = this.ctx.createBiquadFilter();
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(2600, now);
+            const g = this.ctx.createGain();
+            g.gain.setValueAtTime(0.24, now);
+            g.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+            src.connect(filter); filter.connect(g); g.connect(this.ctx.destination);
+            src.start(now);
+          }
+        },
+
+        playSynthStep(stepIdx) {
+          if (!this.synthEnabled || this.audioEl || this.scrubMuted) return;
+          this.init();
+          if (!this.ctx) return;
+          const now = this.ctx.currentTime;
+          if (stepIdx % 2 === 0) {
+            const kick = this.ctx.createOscillator();
+            const kg = this.ctx.createGain();
+            kick.type = 'sine';
+            kick.frequency.setValueAtTime(125, now);
+            kick.frequency.exponentialRampToValueAtTime(42, now + 0.11);
+            kg.gain.setValueAtTime(0.14, now);
+            kg.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+            kick.connect(kg); kg.connect(this.ctx.destination);
+            kick.start(now); kick.stop(now + 0.13);
+          }
+          const scale = [261.63, 311.13, 392.00, 466.16, 523.25, 466.16, 392.00, 349.23,
+                         293.66, 349.23, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00];
+          const osc = this.ctx.createOscillator();
+          const g = this.ctx.createGain();
+          osc.type = 'sawtooth';
+          const lp = this.ctx.createBiquadFilter();
+          lp.type = 'lowpass';
+          lp.frequency.setValueAtTime(1200, now);
+          osc.frequency.setValueAtTime(scale[stepIdx % scale.length], now);
+          g.gain.setValueAtTime(0.04, now);
+          g.gain.exponentialRampToValueAtTime(0.001, now + 0.16);
+          osc.connect(lp); lp.connect(g); g.connect(this.ctx.destination);
+          osc.start(now); osc.stop(now + 0.17);
+        }
+      };
+
+      // ==================== STATE ====================
+      let nextId = 1;
+      const SAVE_KEY = 'phiedit_mobile_v1';
+      const BG_STYLES_KEY = 'phiedit_bg_styles_v1';
+
+      const BUILTIN_BG_STYLES = [
+        { id: 'bg_cosmos', name: '深空星穹', mode: 'radial', c1: '#131d35', c2: '#05070e', builtin: true },
+        { id: 'bg_cyber', name: '霓虹赛博', mode: 'grid', c1: '#3b0764', c2: '#0c4a6e', builtin: true },
+        { id: 'bg_crimson', name: '绯红暮光', mode: 'linear', c1: '#581c3a', c2: '#0f172a', builtin: true },
+        { id: 'bg_aurora', name: '极光翡翠', mode: 'linear', c1: '#064e3b', c2: '#0b1120', builtin: true },
+        { id: 'bg_oled', name: '纯黑极简', mode: 'radial', c1: '#090d16', c2: '#03050a', builtin: true }
+      ];
+
+      let customBgStyles = [];
+      let bgImgObj = null;
+      let bgImgSrcLoaded = '';
+
+      const editor = {
+        chart: null,
+        activeLineIdx: 0,
+        activeTool: 'tap',
+        noteAbove: true,
+        fakeMode: false,
+        multiCount: 1,
+        selectedNoteId: null,
+        snapDiv: 4,
+        lanes: 7,
+        pxPerBeat: 82,
+        scrollBeat: 0,
+        currentTime: 0,
+        playing: false,
+        isScrubbing: false,
+        playRate: 1.0,
+        playtestMode: false,
+        hitEffects: [],
+        judgements: [],
+        playedNoteIds: new Set(),
+        playtestCombo: 0,
+        playtestPerfect: 0,
+        playtestGood: 0,
+        rotDir: 1,
+        autoRotate: false,
+        autoRotateSpeed: 90,
+        rotAnims: [],
+        stageDrag: null,
+        bg: { styleId: 'bg_cosmos', mode: 'radial', c1: '#131d35', c2: '#05070e', imgData: '', dim: 20, blur: 0 }
+      };
+
+      function loadCustomBgStyles() {
+        try {
+          const raw = localStorage.getItem(BG_STYLES_KEY);
+          if (raw) {
+            const arr = JSON.parse(raw);
+            if (Array.isArray(arr)) customBgStyles = arr;
+          }
+        } catch (e) {}
+      }
+
+      function saveCustomBgStyles() {
+        try { localStorage.setItem(BG_STYLES_KEY, JSON.stringify(customBgStyles)); } catch (e) {}
+      }
+
+      function syncBgImage() {
+        const src = editor.bg.imgData || '';
+        if (!src) { bgImgObj = null; bgImgSrcLoaded = ''; return; }
+        if (src === bgImgSrcLoaded && bgImgObj) return;
+        bgImgSrcLoaded = src;
+        const img = new Image();
+        img.onload = () => { bgImgObj = img; renderStage(); };
+        img.src = src;
+      }
+
+      function applyBgToChart() {
+        if (editor.chart) editor.chart.bg = { ...editor.bg };
+        syncBgImage();
+        saveAuto();
+        renderStage();
+      }
+
+      function beatToSec(beat) { return (beat * 60) / Math.max(1, editor.chart.bpm); }
+      function secToBeat(sec) { return (sec * Math.max(1, editor.chart.bpm)) / 60; }
+      function totalDurationSec() { return beatToSec(editor.chart.totalBeats); }
+
+      function createDemoChart() {
+        nextId = 1;
+        return {
+          formatVersion: 3,
+          title: 'Glacia',
+          difficulty: 'IN Lv.15',
+          bpm: 140,
+          baseSpeed: 1.2,
+          totalBeats: 48,
+          judgeLines: [
+            {
+              id: nextId++, name: '主线', baseX: 0.5, baseY: 0.80, baseRot: 0, baseAlpha: 1,
+              events: [
+                { id: nextId++, type: 'rotate', startBeat: 8, endBeat: 10, startVal: 0, endVal: -14, ease: 'easeInOutSine' },
+                { id: nextId++, type: 'rotate', startBeat: 10, endBeat: 12, startVal: -14, endVal: 14, ease: 'easeInOutSine' },
+                { id: nextId++, type: 'rotate', startBeat: 12, endBeat: 14, startVal: 14, endVal: 0, ease: 'easeOutBack' }
+              ],
+              notes: [
+                { id: nextId++, type: 'tap', beat: 2.0, x: -0.66, above: true, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'tap', beat: 2.5, x: -0.33, above: true, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'tap', beat: 3.0, x: 0.0, above: true, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'tap', beat: 3.5, x: 0.33, above: true, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'flick', beat: 4.0, x: 0.66, above: true, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'tap', beat: 5.0, x: -0.66, above: true, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'tap', beat: 5.0, x: 0.66, above: true, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'drag', beat: 5.5, x: -0.33, above: true, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'drag', beat: 6.0, x: 0.0, above: true, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'drag', beat: 6.5, x: 0.33, above: true, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'hold', beat: 7.0, x: -0.33, above: true, holdBeats: 1.5, speed: 1, fake: false },
+                { id: nextId++, type: 'tap', beat: 7.5, x: 0.33, above: true, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'tap', beat: 9.0, x: -0.66, above: true, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'tap', beat: 9.0, x: 0.66, above: true, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'flick', beat: 10.5, x: 0.0, above: true, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'hold', beat: 11.5, x: 0.0, above: true, holdBeats: 2.0, speed: 1, fake: false },
+                { id: nextId++, type: 'tap', beat: 14.0, x: -0.33, above: false, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'tap', beat: 14.5, x: 0.33, above: false, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'flick', beat: 16.0, x: 0.0, above: true, holdBeats: 0, speed: 1, fake: false }
+              ]
+            },
+            {
+              id: nextId++, name: '副线', baseX: 0.5, baseY: 0.25, baseRot: 0, baseAlpha: 0,
+              events: [
+                { id: nextId++, type: 'alpha', startBeat: 8, endBeat: 9.5, startVal: 0, endVal: 0.9, ease: 'easeOutCubic' },
+                { id: nextId++, type: 'rotate', startBeat: 9.5, endBeat: 13.5, startVal: 0, endVal: 180, ease: 'easeInOutSine' },
+                { id: nextId++, type: 'alpha', startBeat: 16.5, endBeat: 18, startVal: 0.9, endVal: 0, ease: 'linear' }
+              ],
+              notes: [
+                { id: nextId++, type: 'drag', beat: 10.0, x: -0.33, above: false, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'drag', beat: 10.5, x: 0.0, above: false, holdBeats: 0, speed: 1, fake: false },
+                { id: nextId++, type: 'drag', beat: 11.0, x: 0.33, above: false, holdBeats: 0, speed: 1, fake: false }
+              ]
+            }
+          ]
+        };
+      }
+
+      function evalLineProp(line, type, beat, defaultVal) {
+        const evs = line.events.filter((e) => e.type === type).sort((a, b) => a.startBeat - b.startBeat);
+        let val = defaultVal;
+        for (let i = 0; i < evs.length; i++) {
+          const ev = evs[i];
+          if (beat < ev.startBeat) break;
+          if (beat >= ev.endBeat || ev.endBeat <= ev.startBeat) val = ev.endVal;
+          else {
+            const t = (beat - ev.startBeat) / (ev.endBeat - ev.startBeat);
+            val = ev.startVal + (ev.endVal - ev.startVal) * (EASINGS[ev.ease] || EASINGS.linear)(t);
+          }
+        }
+        return val;
+      }
+
+      function getLineStateAtBeat(line, beat) {
+        return {
+          x: Math.max(0.04, Math.min(0.96, evalLineProp(line, 'moveX', beat, line.baseX) + (line.stageOffsetX || 0))),
+          y: Math.max(0.06, Math.min(0.94, evalLineProp(line, 'moveY', beat, line.baseY) + (line.stageOffsetY || 0))),
+          rot: evalLineProp(line, 'rotate', beat, line.baseRot) + (line.stageOffsetRot || 0),
+          alpha: Math.max(0, Math.min(1, evalLineProp(line, 'alpha', beat, line.baseAlpha)))
+        };
+      }
+
+      function applyLineRotDelta(line, dAngle) {
+        if (!line) return;
+        const hasRotEv = line.events && line.events.some((e) => e.type === 'rotate');
+        if (hasRotEv) line.stageOffsetRot = (line.stageOffsetRot || 0) + dAngle;
+        else line.baseRot = (line.baseRot || 0) + dAngle;
+      }
+
+      function getDoubleHitBeats() {
+        const counts = new Map();
+        editor.chart.judgeLines.forEach((line) => {
+          line.notes.forEach((n) => {
+            if (n.fake) return;
+            const k = Math.round(n.beat * 1000);
+            counts.set(k, (counts.get(k) || 0) + 1);
+          });
+        });
+        return counts;
+      }
+
+      function showToast(msg) {
+        const box = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = 'px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900/90 text-slate-100 border border-slate-700 shadow-lg backdrop-blur transition-all duration-300';
+        el.textContent = msg;
+        box.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 260); }, 1800);
+      }
+
+      const UI_STATE_KEY = 'phiedit_ui_state_v1';
+      const IDB_NAME = 'PhiEditMobileDB';
+      const IDB_STORE = 'kv';
+
+      function idbOpen() {
+        return new Promise((resolve, reject) => {
+          if (!window.indexedDB) return reject(new Error('no-idb'));
+          const req = indexedDB.open(IDB_NAME, 1);
+          req.onupgradeneeded = () => {
+            if (!req.result.objectStoreNames.contains(IDB_STORE)) req.result.createObjectStore(IDB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => reject(req.error);
+        });
+      }
+
+      function idbSet(key, val) {
+        return idbOpen().then((db) => new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).put(val, key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        })).catch(() => false);
+      }
+
+      function idbGet(key) {
+        return idbOpen().then((db) => new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readonly');
+          const req = tx.objectStore(IDB_STORE).get(key);
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        })).catch(() => null);
+      }
+
+      function idbDel(key) {
+        return idbOpen().then((db) => new Promise((resolve) => {
+          const tx = db.transaction(IDB_STORE, 'readwrite');
+          tx.objectStore(IDB_STORE).delete(key);
+          tx.oncomplete = () => resolve(true);
+          tx.onerror = () => resolve(false);
+        })).catch(() => false);
+      }
+
+      function recalcNextId(chart) {
+        let mx = 1;
+        (chart.judgeLines || []).forEach((l) => {
+          mx = Math.max(mx, l.id || 0);
+          (l.notes || []).forEach((n) => { mx = Math.max(mx, n.id || 0); });
+          (l.events || []).forEach((e) => { mx = Math.max(mx, e.id || 0); });
+        });
+        nextId = mx + 1;
+      }
+
+      function saveUIState() {
+        const ui = {
+          activeLineIdx: editor.activeLineIdx,
+          snapDiv: editor.snapDiv,
+          pxPerBeat: editor.pxPerBeat,
+          scrollBeat: editor.scrollBeat,
+          noteAbove: editor.noteAbove,
+          fakeMode: editor.fakeMode,
+          multiCount: editor.multiCount,
+          rotDir: editor.rotDir,
+          bg: editor.bg
+        };
+        try { localStorage.setItem(UI_STATE_KEY, JSON.stringify(ui)); } catch (e) {}
+        idbSet('ui', ui);
+      }
+
+      function saveAuto() {
+        if (!editor.chart) return;
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(editor.chart)); } catch (e) {}
+        idbSet('chart', editor.chart);
+        saveUIState();
+      }
+
+      function loadAuto() {
+        try {
+          const raw = localStorage.getItem(SAVE_KEY);
+          if (!raw) return false;
+          const p = JSON.parse(raw);
+          if (!p || !Array.isArray(p.judgeLines) || p.judgeLines.length === 0) return false;
+          editor.chart = p;
+          recalcNextId(p);
+          return true;
+        } catch (e) { return false; }
+      }
+
+      async function restoreFromIndexedDB() {
+        const [savedChart, savedUI, savedAudio] = await Promise.all([
+          idbGet('chart'),
+          idbGet('ui'),
+          idbGet('audio')
+        ]);
+        if (savedChart && Array.isArray(savedChart.judgeLines) && savedChart.judgeLines.length > 0) {
+          editor.chart = savedChart;
+          recalcNextId(savedChart);
+        }
+        const ui = savedUI || (() => { try { return JSON.parse(localStorage.getItem(UI_STATE_KEY) || 'null'); } catch (e) { return null; } })();
+        if (ui) {
+          if (typeof ui.activeLineIdx === 'number') editor.activeLineIdx = Math.max(0, Math.min(editor.chart.judgeLines.length - 1, ui.activeLineIdx));
+          if (typeof ui.snapDiv === 'number') editor.snapDiv = ui.snapDiv;
+          if (typeof ui.pxPerBeat === 'number') editor.pxPerBeat = Math.max(36, Math.min(200, ui.pxPerBeat));
+          if (typeof ui.scrollBeat === 'number') editor.scrollBeat = Math.max(0, ui.scrollBeat);
+          if (typeof ui.noteAbove === 'boolean') editor.noteAbove = ui.noteAbove;
+          if (typeof ui.fakeMode === 'boolean') editor.fakeMode = ui.fakeMode;
+          if (typeof ui.multiCount === 'number') editor.multiCount = Math.max(1, Math.min(6, ui.multiCount));
+          if (ui.rotDir === 1 || ui.rotDir === -1) editor.rotDir = ui.rotDir;
+          if (ui.bg) editor.bg = { ...editor.bg, ...ui.bg };
+        }
+        if (editor.chart && editor.chart.bg) editor.bg = { ...editor.bg, ...editor.chart.bg };
+        syncBgImage();
+
+        if (savedAudio && savedAudio.blob) {
+          if (AudioEngine.audioUrl) URL.revokeObjectURL(AudioEngine.audioUrl);
+          AudioEngine.audioFile = new File([savedAudio.blob], savedAudio.name || 'music.mp3', { type: savedAudio.type || 'audio/mpeg' });
+          AudioEngine.audioUrl = URL.createObjectURL(AudioEngine.audioFile);
+          AudioEngine.audioEl = new Audio(AudioEngine.audioUrl);
+          document.getElementById('audio-status').textContent = `已恢复：${savedAudio.name || '本地音乐'}`;
+          document.getElementById('import-music-main-label').textContent = `已导入：${savedAudio.name || '本地音乐'}（点击更换）`;
+        }
+      }
+
+      // ==================== CANVASES ====================
+      const tlCanvas = document.getElementById('timeline-canvas');
+      const tlCtx = tlCanvas.getContext('2d');
+      const tlWrap = document.getElementById('timeline-wrap');
+
+      const stCanvas = document.getElementById('stage-canvas');
+      const stCtx = stCanvas.getContext('2d');
+      const stFrame = document.getElementById('stage-frame');
+
+      let tlW = 360, tlH = 320, stW = 640, stH = 360;
+
+      function resizeCanvases() {
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        const tr = tlWrap.getBoundingClientRect();
+        tlW = Math.max(220, Math.floor(tr.width));
+        tlH = Math.max(140, Math.floor(tr.height));
+        tlCanvas.width = Math.floor(tlW * dpr);
+        tlCanvas.height = Math.floor(tlH * dpr);
+        tlCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const sr = stFrame.getBoundingClientRect();
+        stW = Math.max(200, Math.floor(sr.width));
+        stH = Math.max(112, Math.floor(sr.height));
+        stCanvas.width = Math.floor(stW * dpr);
+        stCanvas.height = Math.floor(stH * dpr);
+        stCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        renderTimeline();
+        renderStage();
+      }
+
+      // ==================== TIMELINE RENDER & TOUCH GESTURES ====================
+      const RULER_W = 42;
+      const PLAYHEAD_OFF = 44;
+
+      function beatToTlY(b) { return (tlH - PLAYHEAD_OFF) - (b - editor.scrollBeat) * editor.pxPerBeat; }
+      function tlYToBeat(y) { return editor.scrollBeat + ((tlH - PLAYHEAD_OFF) - y) / editor.pxPerBeat; }
+      function laneXToNorm(px) {
+        const gw = tlW - RULER_W - 18;
+        const rel = Math.max(0, Math.min(1, (px - RULER_W - 6) / Math.max(1, gw)));
+        const idx = Math.round(rel * (editor.lanes - 1));
+        return (idx / (editor.lanes - 1)) * 2 - 1;
+      }
+      function normToTlX(nx) {
+        const gw = tlW - RULER_W - 18;
+        return RULER_W + 6 + ((nx + 1) / 2) * gw;
+      }
+
+      function renderTimeline() {
+        tlCtx.fillStyle = '#070b14';
+        tlCtx.fillRect(0, 0, tlW, tlH);
+
+        const gw = tlW - RULER_W - 18;
+        const curBeat = secToBeat(editor.currentTime);
+        const minB = Math.max(0, Math.floor(tlYToBeat(tlH) - 1));
+        const maxB = Math.min(editor.chart.totalBeats, Math.ceil(tlYToBeat(0) + 1));
+
+        for (let i = 0; i < editor.lanes; i++) {
+          const x = RULER_W + 6 + (i / (editor.lanes - 1)) * gw;
+          tlCtx.strokeStyle = i === Math.floor(editor.lanes / 2) ? 'rgba(56,189,248,0.28)' : 'rgba(148,163,184,0.1)';
+          tlCtx.lineWidth = 1;
+          tlCtx.beginPath(); tlCtx.moveTo(x, 0); tlCtx.lineTo(x, tlH); tlCtx.stroke();
+        }
+
+        const step = 1 / editor.snapDiv;
+        for (let b = minB; b <= maxB; b++) {
+          for (let s = 0; s < editor.snapDiv; s++) {
+            const bv = b + s * step;
+            const y = beatToTlY(bv);
+            if (y < -10 || y > tlH + 10) continue;
+            const isM = s === 0 && b % 4 === 0;
+            const isW = s === 0;
+            tlCtx.strokeStyle = isM ? 'rgba(251,191,36,0.5)' : isW ? 'rgba(148,163,184,0.25)' : 'rgba(148,163,184,0.08)';
+            tlCtx.lineWidth = isM ? 1.5 : 1;
+            tlCtx.beginPath(); tlCtx.moveTo(RULER_W - 2, y); tlCtx.lineTo(RULER_W + 6 + gw, y); tlCtx.stroke();
+            if (isW) {
+              tlCtx.fillStyle = isM ? '#fbbf24' : '#64748b';
+              tlCtx.font = isM ? 'bold 11px Inter' : '10px Inter';
+              tlCtx.textAlign = 'right';
+              tlCtx.textBaseline = 'middle';
+              tlCtx.fillText(String(b), RULER_W - 8, y);
+            }
+          }
+        }
+
+        const activeLine = editor.chart.judgeLines[editor.activeLineIdx];
+        const doubleMap = getDoubleHitBeats();
+        if (activeLine) {
+          activeLine.notes.forEach((n) => {
+            const x = normToTlX(n.x);
+            const y = beatToTlY(n.beat);
+            const nw = Math.max(24, Math.min(44, (gw / editor.lanes) * 0.92));
+            const isDbl = !n.fake && (doubleMap.get(Math.round(n.beat * 1000)) || 0) >= 2;
+            const isSel = n.id === editor.selectedNoteId;
+
+            if (n.type === 'hold' && n.holdBeats > 0) {
+              const ye = beatToTlY(n.beat + n.holdBeats);
+              tlCtx.fillStyle = 'rgba(34,211,238,0.28)';
+              tlCtx.fillRect(x - nw * 0.36, ye, nw * 0.72, y - ye);
+              tlCtx.strokeStyle = '#22d3ee';
+              tlCtx.lineWidth = 1.2;
+              tlCtx.strokeRect(x - nw * 0.36, ye, nw * 0.72, y - ye);
+            }
+            if (y < -20 || y > tlH + 20) return;
+
+            tlCtx.save();
+            tlCtx.globalAlpha = n.fake ? 0.58 : 1;
+            tlCtx.fillStyle = NOTE_COLORS[n.type] || '#38bdf8';
+            tlCtx.fillRect(x - nw / 2, y - 5.5, nw, 11);
+            if (n.fake) {
+              tlCtx.setLineDash([4, 2]);
+              tlCtx.strokeStyle = '#d8b4fe';
+              tlCtx.lineWidth = 1.6;
+              tlCtx.strokeRect(x - nw / 2 - 1, y - 6.5, nw + 2, 13);
+              tlCtx.setLineDash([]);
+              tlCtx.fillStyle = '#f5d0fe';
+              tlCtx.font = 'bold 9px Inter';
+              tlCtx.textAlign = 'center';
+              tlCtx.textBaseline = 'middle';
+              tlCtx.fillText('假', x, y);
+            }
+            if (isSel) {
+              tlCtx.globalAlpha = 1;
+              tlCtx.strokeStyle = '#ffffff';
+              tlCtx.lineWidth = 2.4;
+              tlCtx.strokeRect(x - nw / 2 - 2, y - 7.5, nw + 4, 15);
+            } else if (isDbl) {
+              tlCtx.strokeStyle = '#fde047';
+              tlCtx.lineWidth = 2;
+              tlCtx.strokeRect(x - nw / 2 - 1, y - 6.5, nw + 2, 13);
+            }
+            if (!n.above) {
+              tlCtx.fillStyle = '#f43f5e';
+              tlCtx.beginPath(); tlCtx.arc(x, y, 3, 0, Math.PI * 2); tlCtx.fill();
+            }
+            tlCtx.restore();
+          });
+        }
+
+        const py = beatToTlY(curBeat);
+        if (py >= 0 && py <= tlH) {
+          tlCtx.strokeStyle = '#f43f5e';
+          tlCtx.lineWidth = 2;
+          tlCtx.beginPath(); tlCtx.moveTo(0, py); tlCtx.lineTo(tlW, py); tlCtx.stroke();
+        }
+      }
+
+      // Touch-friendly Drag-Note + Drag-to-Scroll + Tap-to-Place/Select on Timeline
+      let tlDragging = false, tlMoved = false, tlStartY = 0, tlStartScroll = 0;
+      let noteDrag = null;
+
+      tlCanvas.addEventListener('contextmenu', (ev) => ev.preventDefault());
+      function setEditorZoom(newPx) {
+        editor.pxPerBeat = Math.max(36, Math.min(200, Math.round(newPx)));
+        const zBtn = document.getElementById('btn-zoom-reset');
+        if (zBtn) zBtn.textContent = `${Math.round((editor.pxPerBeat / 82) * 100)}%`;
+        renderTimeline();
+      }
+
+      tlCanvas.addEventListener('wheel', (ev) => {
+        ev.preventDefault();
+        if (ev.ctrlKey || ev.metaKey) {
+          setEditorZoom(editor.pxPerBeat + (ev.deltaY < 0 ? 14 : -14));
+          return;
+        }
+        editor.scrollBeat = Math.max(0, Math.min(editor.chart.totalBeats - 2, editor.scrollBeat + (-ev.deltaY / 120) * 1.2));
+        renderTimeline();
+      }, { passive: false });
+
+      // 2-finger pinch-to-zoom on timeline for mobile
+      let pinchStartDist = 0, pinchStartPx = 82;
+      tlCanvas.addEventListener('touchstart', (ev) => {
+        if (ev.touches.length === 2) {
+          tlDragging = false;
+          pinchStartDist = Math.hypot(
+            ev.touches[0].clientX - ev.touches[1].clientX,
+            ev.touches[0].clientY - ev.touches[1].clientY
+          );
+          pinchStartPx = editor.pxPerBeat;
+        }
+      }, { passive: true });
+      tlCanvas.addEventListener('touchmove', (ev) => {
+        if (ev.touches.length === 2 && pinchStartDist > 10) {
+          ev.preventDefault();
+          const dist = Math.hypot(
+            ev.touches[0].clientX - ev.touches[1].clientX,
+            ev.touches[0].clientY - ev.touches[1].clientY
+          );
+          setEditorZoom(pinchStartPx * (dist / pinchStartDist));
+        }
+      }, { passive: false });
+      tlCanvas.addEventListener('touchend', (ev) => {
+        if (ev.touches.length < 2) pinchStartDist = 0;
+      }, { passive: true });
+
+      tlCanvas.addEventListener('pointerdown', (ev) => {
+        AudioEngine.init();
+        try { tlCanvas.setPointerCapture(ev.pointerId); } catch (e) {}
+        const rect = tlCanvas.getBoundingClientRect();
+        const px = ev.clientX - rect.left;
+        const py = ev.clientY - rect.top;
+
+        if (px >= RULER_W && ev.button !== 2 && editor.activeTool !== 'erase') {
+          const activeLine = editor.chart.judgeLines[editor.activeLineIdx];
+          if (activeLine) {
+            for (let i = activeLine.notes.length - 1; i >= 0; i--) {
+              const n = activeLine.notes[i];
+              const nx = normToTlX(n.x);
+              const ny = beatToTlY(n.beat);
+              if (n.type === 'hold' && n.holdBeats > 0) {
+                const ye = beatToTlY(n.beat + n.holdBeats);
+                if (Math.abs(px - nx) <= 26 && Math.abs(py - ye) <= 13) {
+                  noteDrag = { pointerId: ev.pointerId, mode: 'holdTail', note: n, startX: px, startY: py, moved: false };
+                  editor.selectedNoteId = n.id;
+                  updateNoteQuickBar(); renderTimeline();
+                  return;
+                }
+              }
+              if (Math.abs(px - nx) <= 26 && Math.abs(py - ny) <= 16) {
+                noteDrag = { pointerId: ev.pointerId, mode: 'move', note: n, startX: px, startY: py, moved: false };
+                editor.selectedNoteId = n.id;
+                updateNoteQuickBar(); renderTimeline();
+                return;
+              }
+            }
+          }
+        }
+
+        tlDragging = true;
+        tlMoved = false;
+        tlStartY = ev.clientY;
+        tlStartScroll = editor.scrollBeat;
+      });
+
+      tlCanvas.addEventListener('pointermove', (ev) => {
+        if (noteDrag && ev.pointerId === noteDrag.pointerId) {
+          const rect = tlCanvas.getBoundingClientRect();
+          const px = ev.clientX - rect.left;
+          const py = ev.clientY - rect.top;
+          if (!noteDrag.moved && Math.hypot(px - noteDrag.startX, py - noteDrag.startY) > 5) {
+            noteDrag.moved = true;
+          }
+          if (noteDrag.moved) {
+            if (noteDrag.mode === 'move') {
+              const bRaw = Math.max(0, Math.min(editor.chart.totalBeats, tlYToBeat(py)));
+              const bSnap = Math.round(bRaw * editor.snapDiv) / editor.snapDiv;
+              noteDrag.note.beat = Number(bSnap.toFixed(4));
+              noteDrag.note.x = Number(laneXToNorm(px).toFixed(3));
+            } else if (noteDrag.mode === 'holdTail') {
+              const minEnd = noteDrag.note.beat + 1 / editor.snapDiv;
+              const bRaw = Math.max(minEnd, Math.min(editor.chart.totalBeats, tlYToBeat(py)));
+              const bSnap = Math.round(bRaw * editor.snapDiv) / editor.snapDiv;
+              noteDrag.note.holdBeats = Number(Math.max(1 / editor.snapDiv, bSnap - noteDrag.note.beat).toFixed(4));
+            }
+            updateNoteQuickBar();
+            renderTimeline();
+            renderStage();
+          }
+          return;
+        }
+        if (!tlDragging) return;
+        const dy = ev.clientY - tlStartY;
+        if (Math.abs(dy) > 8) tlMoved = true;
+        if (tlMoved) {
+          editor.scrollBeat = Math.max(0, Math.min(editor.chart.totalBeats - 2, tlStartScroll + dy / editor.pxPerBeat));
+          renderTimeline();
+        }
+      });
+
+      function finishNoteDrag(ev) {
+        if (!noteDrag) return false;
+        if (ev && ev.pointerId !== undefined && ev.pointerId !== noteDrag.pointerId) return false;
+        const wasMoved = noteDrag.moved;
+        const activeLine = editor.chart.judgeLines[editor.activeLineIdx];
+        noteDrag = null;
+        if (wasMoved && activeLine) {
+          activeLine.notes.sort((a, b) => a.beat - b.beat);
+          saveAuto();
+          updateNoteQuickBar();
+          renderTimeline();
+          renderStage();
+        }
+        return true;
+      }
+
+      tlCanvas.addEventListener('pointercancel', (ev) => {
+        finishNoteDrag(ev);
+        tlDragging = false;
+      });
+
+      tlCanvas.addEventListener('pointerup', (ev) => {
+        if (finishNoteDrag(ev)) return;
+        if (!tlDragging) return;
+        tlDragging = false;
+        if (tlMoved) return;
+
+        const rect = tlCanvas.getBoundingClientRect();
+        const px = ev.clientX - rect.left;
+        const py = ev.clientY - rect.top;
+
+        if (px < RULER_W) {
+          seekToTime(beatToSec(Math.max(0, Math.min(editor.chart.totalBeats, tlYToBeat(py)))));
+          return;
+        }
+
+        const activeLine = editor.chart.judgeLines[editor.activeLineIdx];
+        if (!activeLine) return;
+
+        let hitIdx = -1;
+        for (let i = activeLine.notes.length - 1; i >= 0; i--) {
+          const n = activeLine.notes[i];
+          if (Math.abs(px - normToTlX(n.x)) <= 24 && Math.abs(py - beatToTlY(n.beat)) <= 14) {
+            hitIdx = i; break;
+          }
+        }
+
+        if (ev.button === 2 || editor.activeTool === 'erase') {
+          if (hitIdx !== -1) {
+            const rm = activeLine.notes.splice(hitIdx, 1)[0];
+            if (editor.selectedNoteId === rm.id) editor.selectedNoteId = null;
+            saveAuto(); updateNoteQuickBar(); renderTimeline(); renderStage();
+          }
+          return;
+        }
+
+        if (hitIdx !== -1) {
+          editor.selectedNoteId = activeLine.notes[hitIdx].id;
+          updateNoteQuickBar();
+          renderTimeline();
+          return;
+        }
+
+        const snappedBeat = Math.round(Math.max(0, tlYToBeat(py)) * editor.snapDiv) / editor.snapDiv;
+        const centerX = laneXToNorm(px);
+        const count = Math.max(1, editor.multiCount || 1);
+        const stepX = count <= 3 ? 0.22 : 0.16;
+        let lastCreated = null;
+        for (let k = 0; k < count; k++) {
+          const offset = (k - (count - 1) / 2) * stepX;
+          const nx = Math.max(-0.94, Math.min(0.94, centerX + offset));
+          const newNote = {
+            id: nextId++,
+            type: editor.activeTool,
+            beat: Number(snappedBeat.toFixed(4)),
+            x: Number(nx.toFixed(3)),
+            above: editor.noteAbove,
+            holdBeats: editor.activeTool === 'hold' ? 1 : 0,
+            speed: 1,
+            fake: !!editor.fakeMode
+          };
+          activeLine.notes.push(newNote);
+          lastCreated = newNote;
+        }
+        activeLine.notes.sort((a, b) => a.beat - b.beat);
+        editor.selectedNoteId = lastCreated ? lastCreated.id : null;
+        if (!editor.fakeMode) AudioEngine.playHit(editor.activeTool);
+        saveAuto();
+        updateNoteQuickBar();
+        renderTimeline();
+        renderStage();
+      });
+
+      // ==================== PHIGROS STAGE RENDERER ====================
+      function spawnHitEffect(x, y, color = '#fde047') {
+        editor.hitEffects.push({
+          x, y, color, life: 0.34, maxLife: 0.34,
+          particles: Array.from({ length: 6 }, () => {
+            const a = Math.random() * Math.PI * 2;
+            const s = 50 + Math.random() * 80;
+            return { vx: Math.cos(a) * s, vy: Math.sin(a) * s, sz: 3 };
+          })
+        });
+      }
+
+      function renderStage() {
+        const curBeat = secToBeat(editor.currentTime);
+        const curSec = editor.currentTime;
+        const spdPx = stH * 0.72 * (editor.chart.baseSpeed || 1.2);
+        const doubleMap = getDoubleHitBeats();
+
+        const bgCfg = editor.bg || { mode: 'radial', c1: '#131d35', c2: '#05070e', imgData: '', dim: 20, blur: 0 };
+        if (bgCfg.imgData && bgImgObj && bgImgObj.complete && bgImgObj.naturalWidth > 0) {
+          stCtx.save();
+          if (bgCfg.blur > 0) stCtx.filter = `blur(${bgCfg.blur}px)`;
+          const ir = bgImgObj.naturalWidth / bgImgObj.naturalHeight;
+          const sr = stW / stH;
+          let dw = stW, dh = stH, dx = 0, dy = 0;
+          if (ir > sr) { dw = stH * ir; dx = (stW - dw) / 2; }
+          else { dh = stW / ir; dy = (stH - dh) / 2; }
+          const pad = bgCfg.blur > 0 ? bgCfg.blur * 2 : 0;
+          stCtx.drawImage(bgImgObj, dx - pad, dy - pad, dw + pad * 2, dh + pad * 2);
+          stCtx.restore();
+        } else {
+          let grad;
+          if (bgCfg.mode === 'linear' || bgCfg.mode === 'grid') {
+            grad = stCtx.createLinearGradient(0, 0, stW, stH);
+          } else {
+            grad = stCtx.createRadialGradient(stW / 2, stH / 2, 16, stW / 2, stH / 2, stW * 0.65);
+          }
+          grad.addColorStop(0, bgCfg.c1 || '#131d35');
+          grad.addColorStop(1, bgCfg.c2 || '#05070e');
+          stCtx.fillStyle = grad;
+          stCtx.fillRect(0, 0, stW, stH);
+          if (bgCfg.mode === 'grid') {
+            stCtx.save();
+            stCtx.strokeStyle = 'rgba(56,189,248,0.14)';
+            stCtx.lineWidth = 1;
+            const step = Math.max(24, Math.floor(stW / 18));
+            for (let gx = 0; gx <= stW; gx += step) {
+              stCtx.beginPath(); stCtx.moveTo(gx, 0); stCtx.lineTo(gx, stH); stCtx.stroke();
+            }
+            for (let gy = 0; gy <= stH; gy += step) {
+              stCtx.beginPath(); stCtx.moveTo(0, gy); stCtx.lineTo(stW, gy); stCtx.stroke();
+            }
+            stCtx.restore();
+          }
+        }
+        const dimAlpha = Math.max(0, Math.min(0.88, (bgCfg.dim || 0) / 100));
+        if (dimAlpha > 0) {
+          stCtx.fillStyle = `rgba(5,7,14,${dimAlpha})`;
+          stCtx.fillRect(0, 0, stW, stH);
+        }
+
+        let totalReal = 0, passedReal = 0;
+        editor.chart.judgeLines.forEach((l) => l.notes.forEach((n) => {
+          if (n.fake) return;
+          totalReal++;
+          if (n.beat <= curBeat) passedReal++;
+        }));
+
+        editor.chart.judgeLines.forEach((line, li) => {
+          const ls = getLineStateAtBeat(line, curBeat);
+          const lx = ls.x * stW, ly = ls.y * stH;
+          const rad = (ls.rot * Math.PI) / 180;
+          const halfSpan = stW * 0.42;
+
+          stCtx.save();
+          stCtx.translate(lx, ly);
+          stCtx.rotate(rad);
+
+          if (line.noteLineType) {
+            // Hidden JudgeLine replaced by a performance row of fake notes (Tap/Drag/Flick/Hold)
+            stCtx.save();
+            const nColor = NOTE_COLORS[line.noteLineType] || '#38bdf8';
+            const segW = Math.max(28, stW * 0.08);
+            const segH = Math.max(6, stH * 0.022);
+            const segGap = segW * 1.18;
+            const segCount = Math.max(7, Math.ceil((stW * 1.3) / segGap));
+            stCtx.fillStyle = nColor;
+            stCtx.shadowColor = nColor;
+            stCtx.shadowBlur = 10;
+            for (let k = -Math.floor(segCount / 2); k <= Math.floor(segCount / 2); k++) {
+              const sx = k * segGap;
+              stCtx.fillRect(sx - segW / 2, -segH / 2, segW, segH);
+            }
+            if (li === editor.activeLineIdx && !editor.playtestMode) {
+              stCtx.fillStyle = editor.stageDrag ? 'rgba(56,189,248,0.45)' : 'rgba(251,191,36,0.3)';
+              stCtx.strokeStyle = '#ffffff';
+              stCtx.lineWidth = 1.8;
+              stCtx.beginPath(); stCtx.arc(0, 0, editor.stageDrag ? 8 : 6, 0, Math.PI * 2); stCtx.fill(); stCtx.stroke();
+            }
+            stCtx.restore();
+          } else if (ls.alpha > 0.01) {
+            stCtx.save();
+            stCtx.globalAlpha = ls.alpha;
+            stCtx.strokeStyle = li === editor.activeLineIdx ? '#fde68a' : '#e2e8f0';
+            stCtx.lineWidth = li === editor.activeLineIdx ? 3 : 2;
+            stCtx.shadowColor = '#fbbf24';
+            stCtx.shadowBlur = li === editor.activeLineIdx ? 10 : 4;
+            stCtx.beginPath(); stCtx.moveTo(-stW * 0.75, 0); stCtx.lineTo(stW * 0.75, 0); stCtx.stroke();
+            if (li === editor.activeLineIdx && !editor.playtestMode) {
+              stCtx.fillStyle = editor.stageDrag ? 'rgba(56,189,248,0.45)' : 'rgba(251,191,36,0.28)';
+              stCtx.strokeStyle = editor.stageDrag ? '#38bdf8' : '#fde68a';
+              stCtx.lineWidth = 1.8;
+              stCtx.beginPath(); stCtx.arc(0, 0, editor.stageDrag ? 8 : 6, 0, Math.PI * 2); stCtx.fill(); stCtx.stroke();
+            }
+            stCtx.restore();
+          }
+
+          const noteW = Math.max(30, stW * 0.085);
+          const noteH = Math.max(6, stH * 0.024);
+
+          line.notes.forEach((n) => {
+            const nSec = beatToSec(n.beat);
+            const hEnd = beatToSec(n.beat + (n.holdBeats || 0));
+            const dt = nSec - curSec;
+            if (n.type === 'hold') {
+              if (curSec > hEnd + 0.05 || dt > 3.2) return;
+            } else {
+              if (dt < (editor.playtestMode ? -0.18 : -0.02) || dt > 3.2) return;
+              if (editor.playtestMode && editor.playedNoteIds.has(n.id)) return;
+            }
+
+            const dir = n.above ? -1 : 1;
+            const nx = n.x * halfSpan;
+            const nSpd = spdPx * (n.speed || 1);
+            const isDbl = !n.fake && (doubleMap.get(Math.round(n.beat * 1000)) || 0) >= 2;
+
+            if (n.type === 'hold' && n.holdBeats > 0) {
+              const yh = Math.max(0, dt) * nSpd * dir;
+              const yt = Math.max(0, hEnd - curSec) * nSpd * dir;
+              stCtx.fillStyle = 'rgba(34,211,238,0.35)';
+              stCtx.fillRect(nx - noteW * 0.4, Math.min(yh, yt), noteW * 0.8, Math.abs(yt - yh));
+            }
+
+            if (dt >= 0 || n.type !== 'hold') {
+              const dy = (n.type === 'hold' && dt < 0) ? 0 : dt * nSpd * dir;
+              stCtx.save();
+              stCtx.fillStyle = NOTE_COLORS[n.type] || '#38bdf8';
+              stCtx.shadowColor = NOTE_COLORS[n.type] || '#38bdf8';
+              stCtx.shadowBlur = 8;
+              stCtx.fillRect(nx - noteW / 2, dy - noteH / 2, noteW, noteH);
+              if (isDbl) {
+                stCtx.strokeStyle = '#fde047';
+                stCtx.lineWidth = 2;
+                stCtx.strokeRect(nx - noteW / 2 - 2, dy - noteH / 2 - 2, noteW + 4, noteH + 4);
+              }
+              stCtx.restore();
+            }
+          });
+          stCtx.restore();
+        });
+
+        editor.hitEffects.forEach((fx) => {
+          const prog = 1 - fx.life / fx.maxLife;
+          const sz = 20 + prog * 28;
+          stCtx.save();
+          stCtx.globalAlpha = Math.max(0, fx.life / fx.maxLife);
+          stCtx.strokeStyle = fx.color;
+          stCtx.lineWidth = 2;
+          stCtx.strokeRect(fx.x - sz / 2, fx.y - sz / 2, sz, sz);
+          fx.particles.forEach((p) => {
+            stCtx.fillStyle = fx.color;
+            stCtx.fillRect(fx.x + p.vx * prog * 0.5, fx.y + p.vy * prog * 0.5, p.sz, p.sz);
+          });
+          stCtx.restore();
+        });
+
+        editor.judgements.forEach((j) => {
+          stCtx.save();
+          stCtx.globalAlpha = Math.max(0, j.life / 0.55);
+          stCtx.fillStyle = j.color;
+          stCtx.font = '800 16px Inter';
+          stCtx.textAlign = 'center';
+          stCtx.fillText(j.text, stW / 2, stH * 0.44 - (0.55 - j.life) * 24);
+          stCtx.restore();
+        });
+
+        const combo = editor.playtestMode ? editor.playtestCombo : passedReal;
+        const score = totalReal > 0
+          ? (editor.playtestMode
+              ? Math.round(((editor.playtestPerfect + editor.playtestGood * 0.65) / totalReal) * 1000000)
+              : Math.round((passedReal / totalReal) * 1000000))
+          : 0;
+
+        if (combo >= 3) {
+          stCtx.fillStyle = '#ffffff';
+          stCtx.font = '800 22px Inter';
+          stCtx.textAlign = 'center';
+          stCtx.fillText(String(combo), stW / 2, 30);
+        }
+        stCtx.fillStyle = '#f8fafc';
+        stCtx.font = '700 14px Inter';
+        stCtx.textAlign = 'right';
+        stCtx.fillText(String(score).padStart(7, '0'), stW - 12, 24);
+
+        if (!editor.playtestMode) {
+          const actLine = editor.chart.judgeLines[editor.activeLineIdx];
+          if (actLine) {
+            const als = getLineStateAtBeat(actLine, curBeat);
+            const normDeg = Math.round(((als.rot % 360) + 360) % 360);
+            stCtx.fillStyle = 'rgba(148,163,184,0.82)';
+            stCtx.font = '600 10px Inter';
+            stCtx.textAlign = 'left';
+            stCtx.fillText(`#${editor.activeLineIdx} ${actLine.name} · ${normDeg}° · 可拖动`, 10, 18);
+          }
+        }
+
+        stCtx.fillStyle = 'rgba(241,245,249,0.85)';
+        stCtx.font = '700 11px Inter';
+        stCtx.textAlign = 'left';
+        stCtx.fillText(editor.chart.title || 'Untitled', 12, stH - 10);
+        stCtx.textAlign = 'right';
+        stCtx.fillText(editor.chart.difficulty || 'IN Lv.15', stW - 12, stH - 10);
+
+        const prog = Math.min(1, editor.currentTime / Math.max(0.1, totalDurationSec()));
+        stCtx.fillStyle = '#38bdf8';
+        stCtx.fillRect(0, 0, stW * prog, 2.5);
+      }
+
+      // ==================== PLAYBACK & PLAYTEST ====================
+      function seekToTime(sec, opts = {}) {
+        editor.currentTime = Math.max(0, Math.min(totalDurationSec(), sec));
+        const cb = secToBeat(editor.currentTime);
+        editor.scrollBeat = Math.max(0, cb);
+        editor.playedNoteIds.clear();
+        editor.chart.judgeLines.forEach((l) => l.notes.forEach((n) => {
+          if (n.beat < cb - 0.02) editor.playedNoteIds.add(n.id);
+        }));
+        editor.hitEffects = [];
+        editor.judgements = [];
+        editor.playtestCombo = 0; editor.playtestPerfect = 0; editor.playtestGood = 0;
+        AudioEngine.lastSynthStep = cb <= 0.001 ? -1 : Math.floor(cb * 2);
+        if (AudioEngine.audioEl && !opts.silent) { try { AudioEngine.audioEl.currentTime = editor.currentTime; } catch (e) {} }
+        updateTransportUI(); renderTimeline(); renderStage();
+      }
+
+      function togglePlay() {
+        AudioEngine.init();
+        editor.playing = !editor.playing;
+        document.getElementById('btn-play').textContent = editor.playing ? '⏸ 暂停' : '▶ 播放';
+        if (editor.playing) {
+          if (editor.currentTime >= totalDurationSec() - 0.05) seekToTime(0);
+          const cb = secToBeat(editor.currentTime);
+          editor.chart.judgeLines.forEach((l) => l.notes.forEach((n) => { if (n.beat < cb - 0.02) editor.playedNoteIds.add(n.id); }));
+          if (AudioEngine.audioEl) {
+            AudioEngine.audioEl.playbackRate = editor.playRate;
+            AudioEngine.audioEl.currentTime = editor.currentTime;
+            AudioEngine.audioEl.play().catch(() => {});
+          }
+        } else if (AudioEngine.audioEl) {
+          AudioEngine.audioEl.pause();
+        }
+      }
+
+      function handlePlaytestHit() {
+        if (!editor.playtestMode || !editor.playing) return;
+        const curSec = editor.currentTime;
+        let best = null, bestDiff = 0.16;
+        editor.chart.judgeLines.forEach((line) => line.notes.forEach((n) => {
+          if (n.fake || editor.playedNoteIds.has(n.id)) return;
+          const d = Math.abs(beatToSec(n.beat) - curSec);
+          if (d < bestDiff) { bestDiff = d; best = { line, note: n }; }
+        }));
+        if (best) {
+          editor.playedNoteIds.add(best.note.id);
+          AudioEngine.playHit(best.note.type);
+          const perf = bestDiff <= 0.08;
+          if (perf) { editor.playtestPerfect++; editor.judgements.push({ text: 'PERFECT', color: '#fde047', life: 0.55 }); }
+          else { editor.playtestGood++; editor.judgements.push({ text: 'GOOD', color: '#38bdf8', life: 0.55 }); }
+          editor.playtestCombo++;
+          const ls = getLineStateAtBeat(best.line, best.note.beat);
+          const rad = (ls.rot * Math.PI) / 180;
+          spawnHitEffect(ls.x * stW + Math.cos(rad) * (best.note.x * stW * 0.42), ls.y * stH + Math.sin(rad) * (best.note.x * stW * 0.42), perf ? '#fde047' : '#38bdf8');
+        }
+      }
+
+      function stepPlayback(dt) {
+        for (let i = editor.hitEffects.length - 1; i >= 0; i--) { editor.hitEffects[i].life -= dt; if (editor.hitEffects[i].life <= 0) editor.hitEffects.splice(i, 1); }
+        for (let i = editor.judgements.length - 1; i >= 0; i--) { editor.judgements[i].life -= dt; if (editor.judgements[i].life <= 0) editor.judgements.splice(i, 1); }
+        if (!editor.playing || editor.isScrubbing) return;
+
+        if (AudioEngine.audioEl && !AudioEngine.audioEl.paused) editor.currentTime = AudioEngine.audioEl.currentTime;
+        else editor.currentTime += dt * editor.playRate;
+
+        if (editor.currentTime >= totalDurationSec()) { editor.currentTime = totalDurationSec(); togglePlay(); return; }
+
+        const curBeat = secToBeat(editor.currentTime);
+        editor.scrollBeat = curBeat;
+
+        const stepIdx = Math.floor(curBeat * 2);
+        if (stepIdx > AudioEngine.lastSynthStep) { AudioEngine.lastSynthStep = stepIdx; AudioEngine.playSynthStep(stepIdx); }
+
+        const curSec = editor.currentTime;
+        editor.chart.judgeLines.forEach((line) => line.notes.forEach((n) => {
+          if (n.fake || editor.playedNoteIds.has(n.id)) return;
+          const nSec = beatToSec(n.beat);
+          if (!editor.playtestMode) {
+            if (curSec >= nSec) {
+              editor.playedNoteIds.add(n.id);
+              AudioEngine.playHit(n.type);
+              const ls = getLineStateAtBeat(line, curBeat);
+              const rad = (ls.rot * Math.PI) / 180;
+              spawnHitEffect(ls.x * stW + Math.cos(rad) * (n.x * stW * 0.42), ls.y * stH + Math.sin(rad) * (n.x * stW * 0.42));
+            }
+          } else if (curSec > nSec + 0.16) {
+            editor.playedNoteIds.add(n.id);
+            editor.playtestCombo = 0;
+            editor.judgements.push({ text: 'MISS', color: '#f43f5e', life: 0.55 });
+          }
+        }));
+        updateTransportUI();
+      }
+
+      // ==================== UI RENDERERS ====================
+      function fmtMMSS(sec) {
+        const m = Math.floor(sec / 60), s = Math.floor(sec % 60);
+        return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      }
+
+      function updateTransportUI() {
+        document.getElementById('hdr-beat').textContent = `${secToBeat(editor.currentTime).toFixed(2)} 拍`;
+        const maxS = totalDurationSec();
+        const sc = document.getElementById('time-scrubber');
+        sc.max = maxS.toFixed(2);
+        if (!editor.isScrubbing) sc.value = editor.currentTime.toFixed(2);
+        document.getElementById('scrub-cur').textContent = fmtMMSS(editor.currentTime);
+        document.getElementById('scrub-max').textContent = fmtMMSS(maxS);
+      }
+
+      function renderLinePills() {
+        const box = document.getElementById('line-pills');
+        const canDel = editor.chart.judgeLines.length > 1;
+        box.innerHTML = editor.chart.judgeLines.map((l, i) => `
+          <button data-line="${i}" class="btn-line-pill h-7 px-2.5 rounded-lg text-xs font-bold shrink-0 cursor-pointer border transition ${
+            i === editor.activeLineIdx ? 'bg-sky-500/25 border-sky-400 text-sky-200' : 'bg-slate-800 border-slate-700 text-slate-400'
+          }">#${i} ${l.name}</button>
+        `).join('')
+          + `<button id="btn-add-line-pill" class="h-7 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 text-xs font-bold shrink-0 cursor-pointer">+ 线</button>`
+          + (canDel ? `<button id="btn-del-line-pill" class="h-7 px-2 rounded-lg bg-rose-950/60 hover:bg-rose-900 text-rose-300 border border-rose-500/35 text-xs font-bold shrink-0 cursor-pointer" title="删除当前判定线">删线</button>` : '');
+        const cur = editor.chart.judgeLines[editor.activeLineIdx];
+        document.getElementById('ev-line-name').textContent = cur ? `#${editor.activeLineIdx} ${cur.name}` : '';
+      }
+
+      function updateNoteQuickBar() {
+        const bar = document.getElementById('note-quick-bar');
+        const line = editor.chart.judgeLines[editor.activeLineIdx];
+        const note = line ? line.notes.find((n) => n.id === editor.selectedNoteId) : null;
+        if (!note) { bar.classList.add('hidden'); return; }
+        bar.classList.remove('hidden');
+        document.getElementById('nq-label').textContent = `${note.fake ? '[假] ' : ''}${note.type.toUpperCase()} · ${note.beat}拍`;
+        document.getElementById('nq-fake').textContent = note.fake ? '转真键' : '设假键';
+        document.getElementById('nq-hold-plus').classList.toggle('hidden', note.type !== 'hold');
+      }
+
+      function renderEventList() {
+        const line = editor.chart.judgeLines[editor.activeLineIdx];
+        const box = document.getElementById('event-list');
+        if (!line || line.events.length === 0) {
+          box.innerHTML = '<div class="text-[11px] text-slate-500 text-center py-2">暂无事件，点上方按钮一键添加</div>';
+          return;
+        }
+        const names = { rotate: '旋转°', moveX: 'X', moveY: 'Y', alpha: '透明' };
+        box.innerHTML = [...line.events].sort((a, b) => a.startBeat - b.startBeat).map((ev) => `
+          <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900/80 border border-slate-800 text-xs">
+            <span><strong>${names[ev.type] || ev.type}</strong> ${ev.startVal}→${ev.endVal} <span class="text-slate-400">(${ev.startBeat}~${ev.endBeat}拍)</span></span>
+            <button data-del-ev="${ev.id}" class="btn-del-ev px-2 py-0.5 rounded-lg bg-rose-950/70 text-rose-300 font-bold cursor-pointer">删</button>
+          </div>
+        `).join('');
+      }
+
+      function syncMetaInputs() {
+        document.getElementById('meta-title').value = editor.chart.title;
+        document.getElementById('meta-diff').value = editor.chart.difficulty;
+        document.getElementById('meta-bpm').value = editor.chart.bpm;
+        document.getElementById('meta-speed').value = editor.chart.baseSpeed;
+        document.getElementById('meta-beats').value = editor.chart.totalBeats;
+        updateTransportUI();
+      }
+
+      function selectTool(tool) {
+        editor.activeTool = tool;
+        const st = {
+          tap: 'bg-sky-500/25 border-sky-400 text-sky-200',
+          drag: 'bg-amber-500/25 border-amber-400 text-amber-200',
+          flick: 'bg-rose-500/25 border-rose-400 text-rose-200',
+          hold: 'bg-cyan-500/25 border-cyan-400 text-cyan-200',
+          erase: 'bg-slate-700 border-slate-400 text-white'
+        };
+        document.querySelectorAll('.tool-btn').forEach((b) => {
+          const t = b.dataset.tool;
+          b.className = `tool-btn h-9 rounded-xl text-xs sm:text-sm font-extrabold border transition cursor-pointer ${
+            t === tool ? st[t] : 'bg-slate-900 border-slate-800 text-slate-400'
+          }`;
+        });
+      }
+
+      // ==================== CONTROLS ====================
+      document.getElementById('btn-play').addEventListener('click', togglePlay);
+      document.getElementById('btn-rewind').addEventListener('click', () => seekToTime(0));
+      const timeScrubber = document.getElementById('time-scrubber');
+      function startScrub() {
+        if (editor.isScrubbing) return;
+        editor.isScrubbing = true;
+        AudioEngine.scrubMuted = true;
+        if (AudioEngine.audioEl && !AudioEngine.audioEl.paused) {
+          try { AudioEngine.audioEl.pause(); } catch (e) {}
+        }
+      }
+      function endScrub() {
+        if (!editor.isScrubbing) return;
+        editor.isScrubbing = false;
+        AudioEngine.scrubMuted = false;
+        const cb = secToBeat(editor.currentTime);
+        AudioEngine.lastSynthStep = cb <= 0.001 ? -1 : Math.floor(cb * 2);
+        if (AudioEngine.audioEl) {
+          try {
+            AudioEngine.audioEl.currentTime = editor.currentTime;
+            if (editor.playing) {
+              AudioEngine.audioEl.playbackRate = editor.playRate;
+              AudioEngine.audioEl.play().catch(() => {});
+            }
+          } catch (e) {}
+        }
+        updateTransportUI();
+      }
+      timeScrubber.addEventListener('pointerdown', startScrub);
+      timeScrubber.addEventListener('touchstart', startScrub, { passive: true });
+      timeScrubber.addEventListener('mousedown', startScrub);
+      timeScrubber.addEventListener('input', (ev) => {
+        if (!editor.isScrubbing) startScrub();
+        seekToTime(parseFloat(ev.target.value) || 0, { silent: true });
+      });
+      timeScrubber.addEventListener('change', (ev) => {
+        seekToTime(parseFloat(ev.target.value) || 0, { silent: true });
+        endScrub();
+      });
+      window.addEventListener('pointerup', endScrub);
+      window.addEventListener('pointercancel', endScrub);
+      window.addEventListener('touchend', endScrub);
+      window.addEventListener('touchcancel', endScrub);
+      window.addEventListener('mouseup', endScrub);
+      function getStagePos(ev) {
+        const r = stCanvas.getBoundingClientRect();
+        const px = ev.clientX - r.left, py = ev.clientY - r.top;
+        return { px, py, nx: px / Math.max(1, r.width), ny: py / Math.max(1, r.height) };
+      }
+
+      stCanvas.addEventListener('pointerdown', (ev) => {
+        if (editor.playtestMode) { handlePlaytestHit(); return; }
+        const { px, py, nx, ny } = getStagePos(ev);
+        const curBeat = secToBeat(editor.currentTime);
+        let bestIdx = editor.activeLineIdx, bestDist = 32;
+        editor.chart.judgeLines.forEach((line, li) => {
+          const ls = getLineStateAtBeat(line, curBeat);
+          const lx = ls.x * stW, ly = ls.y * stH;
+          const rad = (ls.rot * Math.PI) / 180;
+          const dx = px - lx, dy = py - ly;
+          const perp = Math.abs(-dx * Math.sin(rad) + dy * Math.cos(rad));
+          const along = Math.abs(dx * Math.cos(rad) + dy * Math.sin(rad));
+          const centerDist = Math.hypot(dx, dy);
+          const d = Math.min(centerDist, along <= stW * 0.48 ? perp : centerDist);
+          if (d < bestDist) { bestDist = d; bestIdx = li; }
+        });
+        if (bestIdx !== editor.activeLineIdx) {
+          editor.activeLineIdx = bestIdx;
+          editor.selectedNoteId = null;
+          renderLinePills(); renderEventList(); renderTimeline(); updateNoteQuickBar();
+        }
+        const line = editor.chart.judgeLines[editor.activeLineIdx];
+        const ls = getLineStateAtBeat(line, curBeat);
+        editor.stageDrag = { pointerId: ev.pointerId, line, grabDx: nx - ls.x, grabDy: ny - ls.y };
+        try { stCanvas.setPointerCapture(ev.pointerId); } catch (e) {}
+        renderStage();
+      });
+
+      stCanvas.addEventListener('pointermove', (ev) => {
+        if (!editor.stageDrag || ev.pointerId !== editor.stageDrag.pointerId) return;
+        const { nx, ny } = getStagePos(ev);
+        const line = editor.stageDrag.line;
+        const curBeat = secToBeat(editor.currentTime);
+        const tx = Math.max(0.04, Math.min(0.96, nx - editor.stageDrag.grabDx));
+        const ty = Math.max(0.06, Math.min(0.94, ny - editor.stageDrag.grabDy));
+        const hasMoveX = line.events && line.events.some((e) => e.type === 'moveX');
+        const hasMoveY = line.events && line.events.some((e) => e.type === 'moveY');
+        if (hasMoveX) line.stageOffsetX = tx - evalLineProp(line, 'moveX', curBeat, line.baseX);
+        else { line.baseX = tx; line.stageOffsetX = 0; }
+        if (hasMoveY) line.stageOffsetY = ty - evalLineProp(line, 'moveY', curBeat, line.baseY);
+        else { line.baseY = ty; line.stageOffsetY = 0; }
+        renderStage();
+      });
+
+      function endStageDrag(ev) {
+        if (!editor.stageDrag) return;
+        if (ev && ev.pointerId !== undefined && ev.pointerId !== editor.stageDrag.pointerId) return;
+        try { stCanvas.releasePointerCapture(editor.stageDrag.pointerId); } catch (e) {}
+        editor.stageDrag = null;
+        saveAuto();
+        renderStage();
+      }
+      stCanvas.addEventListener('pointerup', endStageDrag);
+      stCanvas.addEventListener('pointercancel', endStageDrag);
+
+      function updateRotButtonsUI() {
+        const dirBtn = document.getElementById('btn-rot-dir');
+        const autoBtn = document.getElementById('btn-auto-rot');
+        if (editor.rotDir === 1) {
+          dirBtn.textContent = '↻ 顺时针';
+          dirBtn.className = 'h-7 px-2.5 rounded-lg bg-sky-500/20 border border-sky-400/50 text-sky-200 text-[11px] font-bold shrink-0 cursor-pointer whitespace-nowrap transition';
+        } else {
+          dirBtn.textContent = '↺ 逆时针';
+          dirBtn.className = 'h-7 px-2.5 rounded-lg bg-purple-500/20 border border-purple-400/50 text-purple-200 text-[11px] font-bold shrink-0 cursor-pointer whitespace-nowrap transition';
+        }
+        if (editor.autoRotate) {
+          autoBtn.textContent = editor.rotDir === 1 ? '自动中 ↻' : '自动中 ↺';
+          autoBtn.className = 'h-7 px-2.5 rounded-lg bg-amber-500 text-slate-950 border border-amber-400 text-[11px] font-extrabold shrink-0 cursor-pointer whitespace-nowrap transition';
+        } else {
+          autoBtn.textContent = '自动旋转';
+          autoBtn.className = 'h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/35 text-[11px] font-bold shrink-0 cursor-pointer whitespace-nowrap transition';
+        }
+      }
+
+      document.getElementById('btn-rot-dir').addEventListener('click', () => {
+        editor.rotDir = editor.rotDir === 1 ? -1 : 1;
+        updateRotButtonsUI();
+        showToast(editor.rotDir === 1 ? '已切换：顺时针旋转' : '已切换：逆时针旋转');
+      });
+
+      document.querySelectorAll('.rot-angle-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const deg = parseFloat(btn.dataset.rot) || 0;
+          const line = editor.chart.judgeLines[editor.activeLineIdx];
+          if (!line || !deg) return;
+          const dur = deg <= 90 ? 0.36 : (deg <= 180 ? 0.50 : 0.72);
+          editor.rotAnims.push({ line, delta: deg * editor.rotDir, elapsed: 0, duration: dur, applied: 0 });
+        });
+      });
+
+      document.getElementById('btn-custom-rot').addEventListener('click', () => {
+        const deg = parseFloat(document.getElementById('custom-rot-deg').value);
+        const line = editor.chart.judgeLines[editor.activeLineIdx];
+        if (!line || !Number.isFinite(deg) || deg === 0) return showToast('请输入非零角度');
+        const absD = Math.abs(deg);
+        const dur = absD <= 90 ? 0.36 : (absD <= 180 ? 0.50 : 0.72);
+        editor.rotAnims.push({ line, delta: deg * editor.rotDir, elapsed: 0, duration: dur, applied: 0 });
+      });
+
+      document.getElementById('btn-auto-rot').addEventListener('click', () => {
+        editor.autoRotate = !editor.autoRotate;
+        updateRotButtonsUI();
+        if (!editor.autoRotate) saveAuto();
+      });
+
+      function updateNoteLineBtnUI() {
+        const line = editor.chart.judgeLines[editor.activeLineIdx];
+        const btn = document.getElementById('btn-note-line-toggle');
+        if (!btn) return;
+        if (line && line.noteLineType) {
+          btn.textContent = `替线:${line.noteLineType.toUpperCase()}`;
+          btn.className = 'h-7 px-2.5 rounded-lg bg-cyan-500/25 text-cyan-200 border border-cyan-400 text-[11px] font-extrabold shrink-0 cursor-pointer whitespace-nowrap transition';
+        } else {
+          btn.textContent = '音符替线';
+          btn.className = 'h-7 px-2.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-400 text-[11px] font-bold shrink-0 cursor-pointer whitespace-nowrap transition';
+        }
+      }
+
+      document.getElementById('btn-note-line-toggle').addEventListener('click', () => {
+        const line = editor.chart.judgeLines[editor.activeLineIdx];
+        if (!line) return;
+        const toolType = ['tap', 'drag', 'flick', 'hold'].includes(editor.activeTool) ? editor.activeTool : 'tap';
+        if (line.noteLineType === toolType) {
+          line.noteLineType = null;
+          showToast(`#${editor.activeLineIdx} 已恢复常规判定线`);
+        } else {
+          line.noteLineType = toolType;
+          showToast(`#${editor.activeLineIdx} 已隐藏判定线，改用 ${toolType.toUpperCase()} 假键替线`);
+        }
+        updateNoteLineBtnUI();
+        saveAuto();
+        renderStage();
+      });
+
+      function deleteActiveJudgeLine() {
+        if (editor.chart.judgeLines.length <= 1) {
+          showToast('至少保留一条判定线');
+          return;
+        }
+        const removed = editor.chart.judgeLines.splice(editor.activeLineIdx, 1)[0];
+        editor.rotAnims = editor.rotAnims.filter((a) => a.line !== removed);
+        editor.activeLineIdx = Math.max(0, Math.min(editor.activeLineIdx, editor.chart.judgeLines.length - 1));
+        editor.selectedNoteId = null;
+        saveAuto();
+        renderLinePills();
+        renderEventList();
+        updateNoteQuickBar();
+        renderTimeline();
+        renderStage();
+        showToast(`已删除判定线：${removed.name}`);
+      }
+
+      document.getElementById('btn-fade-toggle').addEventListener('click', () => {
+        const line = editor.chart.judgeLines[editor.activeLineIdx];
+        if (!line) return;
+        const b = Number(secToBeat(editor.currentTime).toFixed(2));
+        const curAlpha = getLineStateAtBeat(line, b).alpha;
+        if (curAlpha > 0.05) {
+          line.events.push({ id: nextId++, type: 'alpha', startBeat: b, endBeat: Number((b + 1).toFixed(2)), startVal: Number(curAlpha.toFixed(2)), endVal: 0, ease: 'easeOutCubic' });
+          showToast(`#${editor.activeLineIdx} ${line.name} 将从 ${b} 拍淡出隐藏`);
+        } else {
+          line.events.push({ id: nextId++, type: 'alpha', startBeat: b, endBeat: Number((b + 1).toFixed(2)), startVal: 0, endVal: 1, ease: 'easeOutCubic' });
+          showToast(`#${editor.activeLineIdx} ${line.name} 将从 ${b} 拍淡入显示`);
+        }
+        saveAuto(); renderEventList(); renderStage();
+      });
+
+      document.getElementById('btn-del-line-drawer').addEventListener('click', deleteActiveJudgeLine);
+
+      document.getElementById('btn-reset-line').addEventListener('click', () => {
+        const line = editor.chart.judgeLines[editor.activeLineIdx];
+        if (!line) return;
+        editor.autoRotate = false;
+        editor.rotAnims = editor.rotAnims.filter((a) => a.line !== line);
+        line.baseX = 0.5;
+        line.baseY = editor.activeLineIdx === 0 ? 0.80 : 0.24;
+        line.baseRot = 0;
+        line.stageOffsetX = 0;
+        line.stageOffsetY = 0;
+        line.stageOffsetRot = 0;
+        updateRotButtonsUI();
+        saveAuto();
+        renderStage();
+        showToast(`#${editor.activeLineIdx} ${line.name} 已归位`);
+      });
+
+      document.getElementById('btn-playtest').addEventListener('click', () => {
+        editor.playtestMode = !editor.playtestMode;
+        document.getElementById('btn-playtest').className = editor.playtestMode
+          ? 'h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl bg-amber-500 text-slate-950 text-xs font-extrabold whitespace-nowrap cursor-pointer transition'
+          : 'h-8 sm:h-9 px-2.5 sm:px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-amber-300 border border-amber-500/35 text-xs font-bold whitespace-nowrap cursor-pointer transition';
+        document.getElementById('playtest-banner').classList.toggle('hidden', !editor.playtestMode);
+        seekToTime(0);
+        if (editor.playtestMode && !editor.playing) togglePlay();
+      });
+
+      // Drawers
+      const dEvents = document.getElementById('drawer-events');
+      const dSettings = document.getElementById('drawer-settings');
+      const dBg = document.getElementById('drawer-bg');
+
+      function renderBgStyleGrid() {
+        const box = document.getElementById('bg-style-grid');
+        const all = [...BUILTIN_BG_STYLES, ...customBgStyles];
+        box.innerHTML = all.map((st) => {
+          const active = editor.bg.styleId === st.id;
+          const previewBg = st.imgData
+            ? `background-image:url(${st.imgData});background-size:cover;background-position:center;`
+            : (st.mode === 'radial'
+                ? `background:radial-gradient(circle,${st.c1},${st.c2});`
+                : `background:linear-gradient(135deg,${st.c1},${st.c2});`);
+          return `
+            <div data-bg-id="${st.id}" class="bg-style-card relative rounded-xl p-2 border cursor-pointer transition ${
+              active ? 'border-sky-400 ring-1 ring-sky-400/60 bg-slate-800/90' : 'border-slate-700 bg-slate-900/70 hover:border-slate-500'
+            }">
+              <div class="h-10 rounded-lg mb-1.5 border border-white/10" style="${previewBg}"></div>
+              <div class="flex items-center justify-between gap-1">
+                <span class="text-[11px] font-bold text-slate-200 truncate">${st.name}</span>
+                ${st.builtin ? '' : `<button data-del-bg="${st.id}" class="btn-del-bg px-1.5 py-0.5 rounded bg-rose-950/80 text-rose-300 text-[10px] font-bold cursor-pointer">删</button>`}
+              </div>
+            </div>
+          `;
+        }).join('');
+        document.getElementById('bg-dim-slider').value = editor.bg.dim || 0;
+        document.getElementById('bg-dim-val').textContent = `${editor.bg.dim || 0}%`;
+        document.getElementById('bg-blur-slider').value = editor.bg.blur || 0;
+        document.getElementById('bg-blur-val').textContent = `${editor.bg.blur || 0}px`;
+        document.getElementById('bg-c1').value = editor.bg.c1 || '#131d35';
+        document.getElementById('bg-c2').value = editor.bg.c2 || '#05070e';
+        document.getElementById('bg-custom-mode').value = editor.bg.mode || 'radial';
+      }
+
+      document.getElementById('btn-open-events').addEventListener('click', () => {
+        dSettings.classList.add('hidden');
+        dBg.classList.add('hidden');
+        dEvents.classList.toggle('hidden');
+        renderEventList();
+      });
+      document.getElementById('btn-close-events').addEventListener('click', () => dEvents.classList.add('hidden'));
+      document.getElementById('btn-open-settings').addEventListener('click', () => {
+        dEvents.classList.add('hidden');
+        dBg.classList.add('hidden');
+        dSettings.classList.toggle('hidden');
+        syncMetaInputs();
+      });
+      document.getElementById('btn-close-settings').addEventListener('click', () => dSettings.classList.add('hidden'));
+      document.getElementById('btn-open-bg').addEventListener('click', () => {
+        dEvents.classList.add('hidden');
+        dSettings.classList.add('hidden');
+        dBg.classList.toggle('hidden');
+        renderBgStyleGrid();
+      });
+      document.getElementById('btn-close-bg').addEventListener('click', () => dBg.classList.add('hidden'));
+
+      document.getElementById('bg-style-grid').addEventListener('click', (ev) => {
+        const delBtn = ev.target.closest('.btn-del-bg');
+        if (delBtn) {
+          ev.stopPropagation();
+          const id = delBtn.dataset.delBg;
+          customBgStyles = customBgStyles.filter((s) => s.id !== id);
+          saveCustomBgStyles();
+          renderBgStyleGrid();
+          showToast('已删除自定义背景板');
+          return;
+        }
+        const card = ev.target.closest('.bg-style-card');
+        if (!card) return;
+        const id = card.dataset.bgId;
+        const found = [...BUILTIN_BG_STYLES, ...customBgStyles].find((s) => s.id === id);
+        if (!found) return;
+        editor.bg = {
+          styleId: found.id,
+          mode: found.mode || 'radial',
+          c1: found.c1 || '#131d35',
+          c2: found.c2 || '#05070e',
+          imgData: found.imgData || '',
+          dim: found.imgData ? Math.max(30, editor.bg.dim || 40) : (editor.bg.dim || 20),
+          blur: found.imgData ? (editor.bg.blur || 2) : 0
+        };
+        applyBgToChart();
+        renderBgStyleGrid();
+        showToast(`已切换背景板：${found.name}`);
+      });
+
+      document.getElementById('bg-dim-slider').addEventListener('input', (ev) => {
+        editor.bg.dim = parseInt(ev.target.value, 10) || 0;
+        document.getElementById('bg-dim-val').textContent = `${editor.bg.dim}%`;
+        applyBgToChart();
+      });
+
+      document.getElementById('bg-blur-slider').addEventListener('input', (ev) => {
+        editor.bg.blur = parseInt(ev.target.value, 10) || 0;
+        document.getElementById('bg-blur-val').textContent = `${editor.bg.blur}px`;
+        applyBgToChart();
+      });
+
+      function previewCustomColorBg() {
+        editor.bg.styleId = 'custom_live';
+        editor.bg.mode = document.getElementById('bg-custom-mode').value;
+        editor.bg.c1 = document.getElementById('bg-c1').value;
+        editor.bg.c2 = document.getElementById('bg-c2').value;
+        editor.bg.imgData = '';
+        applyBgToChart();
+      }
+      document.getElementById('bg-c1').addEventListener('input', previewCustomColorBg);
+      document.getElementById('bg-c2').addEventListener('input', previewCustomColorBg);
+      document.getElementById('bg-custom-mode').addEventListener('change', previewCustomColorBg);
+
+      const bgFileInp = document.getElementById('bg-file-input');
+      document.getElementById('btn-bg-upload').addEventListener('click', () => bgFileInp.click());
+      bgFileInp.addEventListener('change', (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          const tmp = new Image();
+          tmp.onload = () => {
+            const maxW = 960;
+            const scale = Math.min(1, maxW / Math.max(1, tmp.naturalWidth));
+            const c = document.createElement('canvas');
+            c.width = Math.max(1, Math.round(tmp.naturalWidth * scale));
+            c.height = Math.max(1, Math.round(tmp.naturalHeight * scale));
+            c.getContext('2d').drawImage(tmp, 0, 0, c.width, c.height);
+            const dataUrl = c.toDataURL('image/jpeg', 0.82);
+            editor.bg.styleId = 'custom_img_live';
+            editor.bg.imgData = dataUrl;
+            editor.bg.dim = Math.max(35, editor.bg.dim || 45);
+            editor.bg.blur = editor.bg.blur || 2;
+            applyBgToChart();
+            renderBgStyleGrid();
+            showToast('已应用曲绘背景图，可点下方保存为样式');
+          };
+          tmp.src = r.result;
+        };
+        r.readAsDataURL(f);
+        ev.target.value = '';
+      });
+
+      document.getElementById('btn-bg-clear-img').addEventListener('click', () => {
+        editor.bg.imgData = '';
+        editor.bg.styleId = 'bg_cosmos';
+        editor.bg.mode = 'radial';
+        editor.bg.c1 = '#131d35';
+        editor.bg.c2 = '#05070e';
+        editor.bg.blur = 0;
+        applyBgToChart();
+        renderBgStyleGrid();
+        showToast('已清除背景图片');
+      });
+
+      document.getElementById('btn-bg-add-style').addEventListener('click', () => {
+        const rawName = (document.getElementById('bg-custom-name').value || '').trim();
+        const name = rawName || `自定义 ${customBgStyles.length + 1}`;
+        const newStyle = {
+          id: `bg_user_${Date.now()}`,
+          name,
+          mode: editor.bg.mode || 'radial',
+          c1: editor.bg.c1 || '#1e1b4b',
+          c2: editor.bg.c2 || '#0f172a',
+          imgData: editor.bg.imgData || '',
+          builtin: false
+        };
+        customBgStyles.push(newStyle);
+        editor.bg.styleId = newStyle.id;
+        saveCustomBgStyles();
+        applyBgToChart();
+        document.getElementById('bg-custom-name').value = '';
+        renderBgStyleGrid();
+        showToast(`已保存背景板样式：${name}`);
+      });
+
+      // Line pills & quick snap/direction
+      document.getElementById('line-pills').addEventListener('click', (ev) => {
+        if (ev.target.closest('#btn-del-line-pill')) {
+          deleteActiveJudgeLine();
+          return;
+        }
+        if (ev.target.closest('#btn-add-line-pill')) {
+          const i = editor.chart.judgeLines.length;
+          editor.chart.judgeLines.push({ id: nextId++, name: `线${i}`, baseX: 0.5, baseY: 0.5, baseRot: 0, baseAlpha: 1, events: [], notes: [] });
+          editor.activeLineIdx = i;
+          editor.selectedNoteId = null;
+          saveAuto(); renderLinePills(); updateNoteQuickBar(); renderTimeline(); renderStage();
+          showToast(`已新增判定线 #${i}`);
+          return;
+        }
+        const p = ev.target.closest('.btn-line-pill');
+        if (p) {
+          editor.activeLineIdx = parseInt(p.dataset.line, 10);
+          editor.selectedNoteId = null;
+          saveUIState();
+          renderLinePills(); updateNoteLineBtnUI(); updateNoteQuickBar(); renderEventList(); renderTimeline(); renderStage();
+        }
+      });
+
+      const snaps = [1, 2, 3, 4, 6, 8];
+      document.getElementById('btn-snap-cycle').addEventListener('click', () => {
+        editor.snapDiv = snaps[(snaps.indexOf(editor.snapDiv) + 1) % snaps.length];
+        document.getElementById('btn-snap-cycle').textContent = `1/${editor.snapDiv}拍`;
+        renderTimeline();
+      });
+      function syncGridToggleButtons() {
+        document.getElementById('btn-snap-cycle').textContent = `1/${editor.snapDiv}拍`;
+        document.getElementById('btn-above-toggle').textContent = editor.noteAbove ? '正向' : '反向';
+        const mBtn = document.getElementById('btn-multi-cycle');
+        mBtn.textContent = `多键×${editor.multiCount}`;
+        mBtn.className = editor.multiCount > 1
+          ? 'h-7 px-2 rounded-lg bg-amber-500/25 text-amber-200 text-xs font-extrabold border border-amber-400 cursor-pointer whitespace-nowrap'
+          : 'h-7 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-amber-300 text-xs font-bold border border-slate-700 cursor-pointer whitespace-nowrap';
+        const fBtn = document.getElementById('btn-fake-toggle');
+        fBtn.textContent = editor.fakeMode ? '假键开' : '真键';
+        fBtn.className = editor.fakeMode
+          ? 'h-7 px-2 rounded-lg bg-purple-500/20 text-purple-200 text-xs font-extrabold border border-purple-400/50 cursor-pointer whitespace-nowrap'
+          : 'h-7 px-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-purple-300 text-xs font-bold border border-slate-700 cursor-pointer whitespace-nowrap';
+        const zBtn = document.getElementById('btn-zoom-reset');
+        if (zBtn) zBtn.textContent = `${Math.round((editor.pxPerBeat / 82) * 100)}%`;
+        updateNoteLineBtnUI();
+      }
+
+      const multiCounts = [1, 2, 3, 4, 5, 6];
+      document.getElementById('btn-multi-cycle').addEventListener('click', () => {
+        editor.multiCount = multiCounts[(multiCounts.indexOf(editor.multiCount) + 1) % multiCounts.length];
+        syncGridToggleButtons();
+        saveUIState();
+        showToast(editor.multiCount > 1 ? `快捷多键已切换：点一次放 ${editor.multiCount} 个键` : '已切回单键放置');
+      });
+
+      document.getElementById('btn-fake-toggle').addEventListener('click', () => {
+        editor.fakeMode = !editor.fakeMode;
+        syncGridToggleButtons();
+        saveUIState();
+        showToast(editor.fakeMode ? '已开启假键模式（表演用，不计分无打击音）' : '已切回真键模式');
+      });
+
+      document.getElementById('btn-above-toggle').addEventListener('click', () => {
+        editor.noteAbove = !editor.noteAbove;
+        syncGridToggleButtons();
+        saveUIState();
+      });
+
+      document.querySelectorAll('.tool-btn').forEach((b) => b.addEventListener('click', () => selectTool(b.dataset.tool)));
+
+      // Note Quick Bar
+      document.getElementById('nq-flip').addEventListener('click', () => {
+        const line = editor.chart.judgeLines[editor.activeLineIdx];
+        const n = line && line.notes.find((x) => x.id === editor.selectedNoteId);
+        if (!n) return;
+        n.above = !n.above;
+        saveAuto(); renderTimeline(); renderStage();
+      });
+      document.getElementById('nq-fake').addEventListener('click', () => {
+        const line = editor.chart.judgeLines[editor.activeLineIdx];
+        const n = line && line.notes.find((x) => x.id === editor.selectedNoteId);
+        if (!n) return;
+        n.fake = !n.fake;
+        saveAuto(); updateNoteQuickBar(); renderTimeline(); renderStage();
+        showToast(n.fake ? '已设为表演假键' : '已恢复为正常真键');
+      });
+      document.getElementById('nq-hold-plus').addEventListener('click', () => {
+        const line = editor.chart.judgeLines[editor.activeLineIdx];
+        const n = line && line.notes.find((x) => x.id === editor.selectedNoteId);
+        if (!n || n.type !== 'hold') return;
+        n.holdBeats = Number(((n.holdBeats || 1) + 0.5).toFixed(2));
+        saveAuto(); renderTimeline(); renderStage();
+      });
+      document.getElementById('nq-del').addEventListener('click', () => {
+        const line = editor.chart.judgeLines[editor.activeLineIdx];
+        if (!line || !editor.selectedNoteId) return;
+        line.notes = line.notes.filter((x) => x.id !== editor.selectedNoteId);
+        editor.selectedNoteId = null;
+        saveAuto(); updateNoteQuickBar(); renderTimeline(); renderStage();
+      });
+      document.getElementById('nq-close').addEventListener('click', () => {
+        editor.selectedNoteId = null;
+        updateNoteQuickBar(); renderTimeline();
+      });
+
+      // Events drawer
+      document.querySelectorAll('.preset-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const line = editor.chart.judgeLines[editor.activeLineIdx];
+          if (!line) return;
+          const b = Number(secToBeat(editor.currentTime).toFixed(2));
+          const p = btn.dataset.preset;
+          if (p === 'fadeOut') {
+            const curA = Number(getLineStateAtBeat(line, b).alpha.toFixed(2));
+            line.events.push({ id: nextId++, type: 'alpha', startBeat: b, endBeat: Number((b + 1).toFixed(2)), startVal: curA > 0.05 ? curA : 1, endVal: 0, ease: 'easeOutCubic' });
+          } else if (p === 'fadeIn') {
+            line.events.push({ id: nextId++, type: 'alpha', startBeat: b, endBeat: Number((b + 1).toFixed(2)), startVal: 0, endVal: 1, ease: 'easeOutCubic' });
+          } else if (p === 'spin360') line.events.push({ id: nextId++, type: 'rotate', startBeat: b, endBeat: b + 4, startVal: 0, endVal: 360, ease: 'easeInOutSine' });
+          else if (p === 'tilt') {
+            line.events.push({ id: nextId++, type: 'rotate', startBeat: b, endBeat: b + 2, startVal: 0, endVal: -18, ease: 'easeInOutSine' });
+            line.events.push({ id: nextId++, type: 'rotate', startBeat: b + 2, endBeat: b + 4, startVal: -18, endVal: 18, ease: 'easeInOutSine' });
+            line.events.push({ id: nextId++, type: 'rotate', startBeat: b + 4, endBeat: b + 6, startVal: 18, endVal: 0, ease: 'easeOutBack' });
+          } else if (p === 'lift') {
+            line.events.push({ id: nextId++, type: 'moveY', startBeat: b, endBeat: b + 2, startVal: line.baseY, endVal: 0.45, ease: 'easeOutCubic' });
+            line.events.push({ id: nextId++, type: 'moveY', startBeat: b + 2, endBeat: b + 4, startVal: 0.45, endVal: line.baseY, ease: 'easeInOutSine' });
+          } else if (p === 'fade') {
+            line.events.push({ id: nextId++, type: 'alpha', startBeat: b, endBeat: b + 1.5, startVal: 1, endVal: 0.1, ease: 'easeOutCubic' });
+            line.events.push({ id: nextId++, type: 'alpha', startBeat: b + 1.5, endBeat: b + 3, startVal: 0.1, endVal: 1, ease: 'easeInCubic' });
+          }
+          saveAuto(); renderEventList(); renderStage(); showToast('已添加演出预设');
+        });
+      });
+
+      document.getElementById('btn-add-event').addEventListener('click', () => {
+        const line = editor.chart.judgeLines[editor.activeLineIdx];
+        if (!line) return;
+        const sb = Math.max(0, parseFloat(document.getElementById('ev-start-beat').value) || 0);
+        const eb = Math.max(sb, parseFloat(document.getElementById('ev-end-beat').value) || sb + 2);
+        line.events.push({
+          id: nextId++,
+          type: document.getElementById('ev-type').value,
+          ease: document.getElementById('ev-ease').value,
+          startBeat: sb, endBeat: eb,
+          startVal: parseFloat(document.getElementById('ev-start-val').value) || 0,
+          endVal: parseFloat(document.getElementById('ev-end-val').value) || 0
+        });
+        saveAuto(); renderEventList(); renderStage(); showToast('已添加自定义事件');
+      });
+
+      document.getElementById('event-list').addEventListener('click', (ev) => {
+        const del = ev.target.closest('.btn-del-ev');
+        if (!del) return;
+        const line = editor.chart.judgeLines[editor.activeLineIdx];
+        if (!line) return;
+        line.events = line.events.filter((e) => e.id !== parseInt(del.dataset.delEv, 10));
+        saveAuto(); renderEventList(); renderStage();
+      });
+
+      // Settings drawer
+      const rates = [1.0, 0.75, 0.5];
+      document.getElementById('btn-rate').addEventListener('click', () => {
+        editor.playRate = rates[(rates.indexOf(editor.playRate) + 1) % rates.length];
+        document.getElementById('btn-rate').textContent = `倍速 ${editor.playRate}x`;
+        if (AudioEngine.audioEl) AudioEngine.audioEl.playbackRate = editor.playRate;
+      });
+      document.getElementById('btn-synth').addEventListener('click', () => {
+        AudioEngine.synthEnabled = !AudioEngine.synthEnabled;
+        document.getElementById('btn-synth').textContent = AudioEngine.synthEnabled ? '伴奏开' : '伴奏关';
+      });
+      document.getElementById('btn-hitsound').addEventListener('click', () => {
+        AudioEngine.hitsoundEnabled = !AudioEngine.hitsoundEnabled;
+        document.getElementById('btn-hitsound').textContent = AudioEngine.hitsoundEnabled ? '打击音开' : '打击音关';
+      });
+
+      function applyMeta() {
+        editor.chart.title = document.getElementById('meta-title').value.trim() || 'Untitled';
+        editor.chart.difficulty = document.getElementById('meta-diff').value.trim() || 'IN Lv.15';
+        editor.chart.bpm = Math.max(40, Math.min(320, parseFloat(document.getElementById('meta-bpm').value) || 140));
+        editor.chart.baseSpeed = Math.max(0.4, Math.min(3.0, parseFloat(document.getElementById('meta-speed').value) || 1.2));
+        editor.chart.totalBeats = Math.max(16, Math.min(512, parseInt(document.getElementById('meta-beats').value, 10) || 48));
+        saveAuto(); updateTransportUI(); renderTimeline(); renderStage();
+      }
+      ['meta-title', 'meta-diff', 'meta-bpm', 'meta-speed', 'meta-beats'].forEach((id) => document.getElementById(id).addEventListener('change', applyMeta));
+
+      const audioInp = document.getElementById('audio-file-input');
+      document.getElementById('btn-upload-audio').addEventListener('click', () => audioInp.click());
+      document.getElementById('btn-import-music-main').addEventListener('click', () => audioInp.click());
+      audioInp.addEventListener('change', (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        if (AudioEngine.audioUrl) URL.revokeObjectURL(AudioEngine.audioUrl);
+        AudioEngine.audioFile = f;
+        AudioEngine.audioUrl = URL.createObjectURL(f);
+        AudioEngine.audioEl = new Audio(AudioEngine.audioUrl);
+        AudioEngine.audioEl.addEventListener('loadedmetadata', () => {
+          editor.chart.totalBeats = Math.max(16, Math.ceil(secToBeat(AudioEngine.audioEl.duration)));
+          syncMetaInputs(); showToast(`已导入：${f.name}`);
+        });
+        document.getElementById('audio-status').textContent = `已导入：${f.name}`;
+        document.getElementById('import-music-main-label').textContent = `已导入：${f.name}（点击更换）`;
+        idbSet('audio', { blob: f, name: f.name, type: f.type });
+      });
+      document.getElementById('btn-clear-audio').addEventListener('click', () => {
+        if (AudioEngine.audioEl) { AudioEngine.audioEl.pause(); AudioEngine.audioEl = null; }
+        if (AudioEngine.audioUrl) { URL.revokeObjectURL(AudioEngine.audioUrl); AudioEngine.audioUrl = null; }
+        AudioEngine.audioFile = null;
+        idbDel('audio');
+        document.getElementById('audio-status').textContent = '当前：内置演示伴奏';
+        document.getElementById('import-music-main-label').textContent = '导入曲目（点击选择本地音乐）';
+      });
+
+      // Editor Zoom & Fullscreen Expand Controls
+      document.getElementById('btn-zoom-in').addEventListener('click', () => setEditorZoom(editor.pxPerBeat + 18));
+      document.getElementById('btn-zoom-out').addEventListener('click', () => setEditorZoom(editor.pxPerBeat - 18));
+      document.getElementById('btn-zoom-reset').addEventListener('click', () => setEditorZoom(82));
+
+      let editorExpanded = false;
+      document.getElementById('btn-editor-expand').addEventListener('click', () => {
+        editorExpanded = !editorExpanded;
+        document.getElementById('stage-section').classList.toggle('stage-collapsed', editorExpanded);
+        const btn = document.getElementById('btn-editor-expand');
+        btn.textContent = editorExpanded ? '还原' : '放大';
+        setTimeout(resizeCanvases, 30);
+      });
+
+
+
+      // ==================== OFFICIAL PHIGROS V3 & PHIRA (.PEZ) EXPORTER ====================
+      function buildOfficialV3Chart() {
+        const bpm = Math.max(1, Number(editor.chart.bpm) || 140);
+        const baseSpd = Number(editor.chart.baseSpeed) || 1.2;
+        const typeMap = { tap: 1, drag: 2, hold: 3, flick: 4 };
+        const totalB = Math.max(16, Number(editor.chart.totalBeats) || 48);
+
+        function sampleTrack(line, propTypes, getter) {
+          const pts = new Set([0, totalB]);
+          (line.events || []).forEach((ev) => {
+            if (!propTypes.includes(ev.type)) return;
+            const s = Math.max(0, ev.startBeat);
+            const e = Math.max(s, ev.endBeat);
+            pts.add(s);
+            pts.add(e);
+            const steps = ev.ease === 'linear' ? 1 : Math.max(4, Math.min(16, Math.ceil((e - s) * 4)));
+            for (let k = 1; k < steps; k++) pts.add(s + ((e - s) * k) / steps);
+          });
+          const sorted = Array.from(pts).sort((a, b) => a - b);
+          const out = [];
+          for (let i = 0; i < sorted.length - 1; i++) {
+            const b0 = sorted[i], b1 = sorted[i + 1];
+            const t0 = Math.round(b0 * 32), t1 = Math.round(b1 * 32);
+            if (t1 <= t0) continue;
+            const v0 = getter(b0), v1 = getter(b1);
+            out.push({ startTime: t0, endTime: t1, v0, v1 });
+          }
+          const lastV = getter(totalB);
+          const lastT = out.length ? out[out.length - 1].endTime : 0;
+          out.push({ startTime: lastT, endTime: 1000000000, v0: lastV, v1: lastV });
+          return out;
+        }
+
+        const judgeLineList = editor.chart.judgeLines.map((line) => {
+          const notesAbove = [];
+          const notesBelow = [];
+          const sortedNotes = [...(line.notes || [])].sort((a, b) => a.beat - b.beat);
+          sortedNotes.forEach((n) => {
+            if (n.fake) return;
+            const ticks = Math.max(0, Math.round(n.beat * 32));
+            const nObj = {
+              type: typeMap[n.type] || 1,
+              time: ticks,
+              positionX: Number(((n.x || 0) * 7.5).toFixed(3)),
+              holdTime: n.type === 'hold' ? Math.max(1, Math.round((n.holdBeats || 1) * 32)) : 0,
+              speed: Number((n.speed || 1).toFixed(3)),
+              floorPosition: Number(((ticks * 1.875 / bpm) * baseSpd).toFixed(4))
+            };
+            if (n.above !== false) notesAbove.push(nObj);
+            else notesBelow.push(nObj);
+          });
+
+          const moveSegs = sampleTrack(line, ['moveX', 'moveY'], (b) => {
+            const st = getLineStateAtBeat(line, b);
+            return [Number(st.x.toFixed(4)), Number((1 - st.y).toFixed(4))];
+          }).map((s) => ({
+            startTime: s.startTime, endTime: s.endTime,
+            start: s.v0[0], end: s.v1[0],
+            start2: s.v0[1], end2: s.v1[1]
+          }));
+
+          const rotSegs = sampleTrack(line, ['rotate'], (b) => {
+            const st = getLineStateAtBeat(line, b);
+            return Number((-st.rot).toFixed(3));
+          }).map((s) => ({
+            startTime: s.startTime, endTime: s.endTime,
+            start: s.v0, end: s.v1
+          }));
+
+          const alphaSegs = sampleTrack(line, ['alpha'], (b) => {
+            const st = getLineStateAtBeat(line, b);
+            return Number(st.alpha.toFixed(3));
+          }).map((s) => ({
+            startTime: s.startTime, endTime: s.endTime,
+            start: s.v0, end: s.v1
+          }));
+
+          return {
+            bpm,
+            notesAbove,
+            notesBelow,
+            speedEvents: [{ startTime: 0, endTime: 1000000000, value: Number(baseSpd.toFixed(3)) }],
+            judgeLineMoveEvents: moveSegs,
+            judgeLineRotateEvents: rotSegs,
+            judgeLineDisappearEvents: alphaSegs
+          };
+        });
+
+        return { formatVersion: 3, offset: 0.0, judgeLineList };
+      }
+
+      function renderIllustrationBytes() {
+        return new Promise((resolve) => {
+          const c = document.createElement('canvas');
+          c.width = 1280; c.height = 720;
+          const ctx = c.getContext('2d');
+          const bgCfg = editor.bg || { mode: 'radial', c1: '#131d35', c2: '#05070e', imgData: '', dim: 20 };
+          if (bgCfg.imgData && bgImgObj && bgImgObj.complete && bgImgObj.naturalWidth > 0) {
+            const ir = bgImgObj.naturalWidth / bgImgObj.naturalHeight;
+            const sr = c.width / c.height;
+            let dw = c.width, dh = c.height, dx = 0, dy = 0;
+            if (ir > sr) { dw = c.height * ir; dx = (c.width - dw) / 2; }
+            else { dh = c.width / ir; dy = (c.height - dh) / 2; }
+            ctx.drawImage(bgImgObj, dx, dy, dw, dh);
+          } else {
+            const grad = (bgCfg.mode === 'linear' || bgCfg.mode === 'grid')
+              ? ctx.createLinearGradient(0, 0, c.width, c.height)
+              : ctx.createRadialGradient(c.width / 2, c.height / 2, 40, c.width / 2, c.height / 2, c.width * 0.65);
+            grad.addColorStop(0, bgCfg.c1 || '#131d35');
+            grad.addColorStop(1, bgCfg.c2 || '#05070e');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, c.width, c.height);
+            if (bgCfg.mode === 'grid') {
+              ctx.strokeStyle = 'rgba(56,189,248,0.16)';
+              ctx.lineWidth = 2;
+              for (let gx = 0; gx <= c.width; gx += 64) { ctx.beginPath(); ctx.moveTo(gx, 0); ctx.lineTo(gx, c.height); ctx.stroke(); }
+              for (let gy = 0; gy <= c.height; gy += 64) { ctx.beginPath(); ctx.moveTo(0, gy); ctx.lineTo(c.width, gy); ctx.stroke(); }
+            }
+          }
+          c.toBlob((blob) => {
+            if (!blob) return resolve(new Uint8Array(0));
+            blob.arrayBuffer().then((buf) => resolve(new Uint8Array(buf)));
+          }, 'image/jpeg', 0.88);
+        });
+      }
+
+      function synthBackingTrackWav() {
+        const sr = 22050;
+        const dur = Math.min(180, Math.max(4, totalDurationSec() + 0.5));
+        const len = Math.floor(sr * dur);
+        const pcm = new Int16Array(len);
+        const bpm = Math.max(40, Number(editor.chart.bpm) || 140);
+        const stepSec = 30 / bpm;
+        const scale = [261.63, 311.13, 392.00, 466.16, 523.25, 466.16, 392.00, 349.23,
+                       293.66, 349.23, 440.00, 523.25, 587.33, 523.25, 440.00, 392.00];
+        const totalSteps = Math.floor(dur / stepSec);
+        for (let st = 0; st < totalSteps; st++) {
+          const startIdx = Math.floor(st * stepSec * sr);
+          const freq = scale[st % scale.length];
+          const isKick = st % 2 === 0;
+          const noteSamples = Math.min(len - startIdx, Math.floor(0.18 * sr));
+          for (let i = 0; i < noteSamples; i++) {
+            const t = i / sr;
+            let sample = 0;
+            if (isKick && t < 0.12) {
+              const kf = 125 * Math.pow(42 / 125, t / 0.11);
+              sample += Math.sin(2 * Math.PI * kf * t) * 0.32 * Math.exp(-t * 28);
+            }
+            const env = Math.exp(-t * 16) * 0.14;
+            sample += Math.sin(2 * Math.PI * freq * t) * env;
+            const prev = pcm[startIdx + i] / 32768;
+            const mixed = Math.max(-0.95, Math.min(0.95, prev + sample));
+            pcm[startIdx + i] = Math.round(mixed * 32767);
+          }
+        }
+        const buf = new ArrayBuffer(44 + pcm.byteLength);
+        const dv = new DataView(buf);
+        function ws(off, s) { for (let i = 0; i < s.length; i++) dv.setUint8(off + i, s.charCodeAt(i)); }
+        ws(0, 'RIFF'); dv.setUint32(4, 36 + pcm.byteLength, true); ws(8, 'WAVE');
+        ws(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+        dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+        ws(36, 'data'); dv.setUint32(40, pcm.byteLength, true);
+        new Uint8Array(buf, 44).set(new Uint8Array(pcm.buffer));
+        return new Uint8Array(buf);
+      }
+
+      const CRC32_TABLE = (() => {
+        const tbl = new Uint32Array(256);
+        for (let i = 0; i < 256; i++) {
+          let c = i;
+          for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+          tbl[i] = c >>> 0;
+        }
+        return tbl;
+      })();
+
+      function crc32(bytes) {
+        let c = 0xFFFFFFFF;
+        for (let i = 0; i < bytes.length; i++) c = CRC32_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8);
+        return (c ^ 0xFFFFFFFF) >>> 0;
+      }
+
+      function buildZipStore(entries) {
+        const enc = new TextEncoder();
+        const locals = [];
+        const centrals = [];
+        let offset = 0;
+        entries.forEach(({ name, data }) => {
+          const nameBytes = enc.encode(name);
+          const crc = crc32(data);
+          const sz = data.length;
+          const lh = new ArrayBuffer(30 + nameBytes.length);
+          const ldv = new DataView(lh);
+          ldv.setUint32(0, 0x04034b50, true); ldv.setUint16(4, 20, true); ldv.setUint16(6, 0x0800, true);
+          ldv.setUint16(8, 0, true); ldv.setUint16(10, 0, true); ldv.setUint16(12, 0, true);
+          ldv.setUint32(14, crc, true); ldv.setUint32(18, sz, true); ldv.setUint32(22, sz, true);
+          ldv.setUint16(26, nameBytes.length, true); ldv.setUint16(28, 0, true);
+          new Uint8Array(lh, 30).set(nameBytes);
+          locals.push(new Uint8Array(lh), data);
+
+          const ch = new ArrayBuffer(46 + nameBytes.length);
+          const cdv = new DataView(ch);
+          cdv.setUint32(0, 0x02014b50, true); cdv.setUint16(4, 20, true); cdv.setUint16(6, 20, true);
+          cdv.setUint16(8, 0x0800, true); cdv.setUint16(10, 0, true); cdv.setUint16(12, 0, true);
+          cdv.setUint16(14, 0, true); cdv.setUint32(16, crc, true); cdv.setUint32(20, sz, true);
+          cdv.setUint32(24, sz, true); cdv.setUint16(28, nameBytes.length, true); cdv.setUint16(30, 0, true);
+          cdv.setUint16(32, 0, true); cdv.setUint16(34, 0, true); cdv.setUint16(36, 0, true);
+          cdv.setUint32(38, 0, true); cdv.setUint32(42, offset, true);
+          new Uint8Array(ch, 46).set(nameBytes);
+          centrals.push(new Uint8Array(ch));
+          offset += 30 + nameBytes.length + sz;
+        });
+        const cdSize = centrals.reduce((s, b) => s + b.length, 0);
+        const eocd = new ArrayBuffer(22);
+        const edv = new DataView(eocd);
+        edv.setUint32(0, 0x06054b50, true); edv.setUint16(4, 0, true); edv.setUint16(6, 0, true);
+        edv.setUint16(8, entries.length, true); edv.setUint16(10, entries.length, true);
+        edv.setUint32(12, cdSize, true); edv.setUint32(16, offset, true); edv.setUint16(20, 0, true);
+        return new Blob([...locals, ...centrals, new Uint8Array(eocd)], { type: 'application/zip' });
+      }
+
+      function triggerDownload(blob, filename) {
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url; a.download = filename;
+        document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000);
+      }
+
+      document.getElementById('btn-export-pez').addEventListener('click', async () => {
+        showToast('正在打包 Phira 谱面包 (.pez)...');
+        try {
+          const enc = new TextEncoder();
+          const title = (editor.chart.title || 'Phigros_Chart').trim();
+          const safeName = title.replace(/[^a-zA-Z0-9_\-\u4e00-\u9fa5]+/g, '_') || 'chart';
+          const officialJson = JSON.stringify(buildOfficialV3Chart());
+          const illusBytes = await renderIllustrationBytes();
+          let musicName = 'music.wav';
+          let musicBytes;
+          if (AudioEngine.audioFile) {
+            const extMatch = (AudioEngine.audioFile.name || '').match(/\.([a-zA-Z0-9]+)$/);
+            const ext = extMatch ? extMatch[1].toLowerCase() : 'mp3';
+            musicName = `music.${ext}`;
+            musicBytes = new Uint8Array(await AudioEngine.audioFile.arrayBuffer());
+          } else {
+            musicBytes = synthBackingTrackWav();
+          }
+          const infoTxt = [
+            '#',
+            `Name: ${title}`,
+            `Path: ${safeName}`,
+            `Song: ${musicName}`,
+            'Picture: illustration.jpg',
+            'Chart: chart.json',
+            `Level: ${editor.chart.difficulty || 'IN Lv.15'}`,
+            'Composer: Unknown',
+            'Charter: PhiEdit Mobile'
+          ].join('\n');
+          const zipBlob = buildZipStore([
+            { name: 'chart.json', data: enc.encode(officialJson) },
+            { name: 'info.txt', data: enc.encode(infoTxt) },
+            { name: 'illustration.jpg', data: illusBytes },
+            { name: musicName, data: musicBytes }
+          ]);
+          triggerDownload(zipBlob, `${safeName}.pez`);
+          showToast(`已导出 ${safeName}.pez，可直接导入 Phira`);
+        } catch (e) {
+          showToast('打包失败，请重试');
+        }
+      });
+
+      document.getElementById('btn-export-official').addEventListener('click', () => {
+        const safeName = (editor.chart.title || 'phigros_chart').replace(/\s+/g, '_');
+        const blob = new Blob([JSON.stringify(buildOfficialV3Chart(), null, 2)], { type: 'application/json' });
+        triggerDownload(blob, `${safeName}_official_v3.json`);
+        showToast('已导出官方 v3 格式 JSON');
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        const safeName = (editor.chart.title || 'phigros_chart').replace(/\s+/g, '_');
+        const blob = new Blob([JSON.stringify(editor.chart, null, 2)], { type: 'application/json' });
+        triggerDownload(blob, `${safeName}_project.json`);
+        showToast('已导出 JSON 谱面');
+      });
+
+      const jsonInp = document.getElementById('json-file-input');
+      document.getElementById('btn-import-json').addEventListener('click', () => jsonInp.click());
+      jsonInp.addEventListener('change', (ev) => {
+        const f = ev.target.files && ev.target.files[0];
+        if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
+          try {
+            const p = JSON.parse(r.result);
+            if (!p || !Array.isArray(p.judgeLines) || p.judgeLines.length === 0) return showToast('JSON 格式不兼容');
+            editor.chart = p; editor.activeLineIdx = 0; editor.selectedNoteId = null;
+            seekToTime(0); syncMetaInputs(); renderLinePills(); updateNoteQuickBar(); saveAuto();
+            showToast('导入成功');
+          } catch (e) { showToast('解析失败'); }
+        };
+        r.readAsText(f);
+      });
+
+      document.getElementById('btn-load-demo').addEventListener('click', () => {
+        editor.chart = createDemoChart(); editor.activeLineIdx = 0; editor.selectedNoteId = null;
+        seekToTime(0); syncMetaInputs(); renderLinePills(); updateNoteQuickBar(); saveAuto();
+        showToast('已加载双线演示谱面');
+      });
+      document.getElementById('btn-clear-chart').addEventListener('click', () => {
+        editor.chart = { formatVersion: 3, title: 'New Chart', difficulty: 'IN Lv.14', bpm: 140, baseSpeed: 1.2, totalBeats: 48,
+          judgeLines: [{ id: nextId++, name: '主线', baseX: 0.5, baseY: 0.80, baseRot: 0, baseAlpha: 1, events: [], notes: [] }] };
+        editor.activeLineIdx = 0; editor.selectedNoteId = null;
+        seekToTime(0); syncMetaInputs(); renderLinePills(); updateNoteQuickBar(); saveAuto();
+        showToast('已新建空白谱面');
+      });
+
+      // Keyboard shortcuts for desktop users
+      window.addEventListener('keydown', (ev) => {
+        if (ev.target.tagName === 'INPUT' || ev.target.tagName === 'SELECT') return;
+        const k = ev.key.toLowerCase();
+        if (editor.playtestMode && ['d', 'f', 'j', 'k'].includes(k)) { ev.preventDefault(); handlePlaytestHit(); return; }
+        if (ev.code === 'Space') { ev.preventDefault(); togglePlay(); }
+        else if (ev.key === '1') selectTool('tap');
+        else if (ev.key === '2') selectTool('drag');
+        else if (ev.key === '3') selectTool('flick');
+        else if (ev.key === '4') selectTool('hold');
+        else if (ev.key === '5') selectTool('erase');
+      });
+
+      function stepStageMotion(dt) {
+        let moved = false;
+        for (let i = editor.rotAnims.length - 1; i >= 0; i--) {
+          const a = editor.rotAnims[i];
+          a.elapsed += dt;
+          const t = Math.min(1, a.elapsed / a.duration);
+          const eased = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          const targetApplied = a.delta * eased;
+          applyLineRotDelta(a.line, targetApplied - a.applied);
+          a.applied = targetApplied;
+          moved = true;
+          if (t >= 1) {
+            editor.rotAnims.splice(i, 1);
+            saveAuto();
+          }
+        }
+        if (editor.autoRotate) {
+          const line = editor.chart.judgeLines[editor.activeLineIdx];
+          if (line) {
+            applyLineRotDelta(line, editor.rotDir * editor.autoRotateSpeed * dt);
+            moved = true;
+          }
+        }
+        return moved;
+      }
+
+      // ==================== MAIN LOOP ====================
+      let rafId = null, lastTs = 0;
+      function loop(ts) {
+        if (!lastTs) lastTs = ts;
+        const dt = Math.min(0.05, (ts - lastTs) / 1000);
+        lastTs = ts;
+        stepPlayback(dt);
+        const stageMoved = stepStageMotion(dt);
+        if (editor.playing || editor.hitEffects.length > 0 || editor.judgements.length > 0) {
+          renderTimeline(); renderStage();
+        } else if (stageMoved) {
+          renderStage();
+        }
+        rafId = requestAnimationFrame(loop);
+      }
+
+      window.addEventListener('beforeunload', saveAuto);
+      window.addEventListener('pagehide', saveAuto);
+      window.addEventListener('resize', resizeCanvases);
+      window.onload = async function () {
+        if (rafId) cancelAnimationFrame(rafId);
+        loadCustomBgStyles();
+        if (!loadAuto()) editor.chart = createDemoChart();
+        await restoreFromIndexedDB();
+        updateRotButtonsUI();
+        syncGridToggleButtons();
+        syncMetaInputs(); renderLinePills(); renderEventList(); resizeCanvases();
+        rafId = requestAnimationFrame(loop);
+      };
+    })();
+  </script>
+</body>
+</html>
